@@ -11,8 +11,8 @@
  * Brand & status colours (hex)
  * ------------------------------------------------------------------ */
 export const brand = {
-  blue: '#1A58FB',
-  ink: '#1D1B20',
+  blue: '#1857FB',
+  ink: '#1C1A20',
   white: '#FFFFFF',
 } as const
 
@@ -42,18 +42,18 @@ export const colors = {
  * Each gradient is an ordered list of colour stops.
  * ------------------------------------------------------------------ */
 export const gradients = {
-  /** Warm orange → yellow (promotional / card accents). */
-  warm: ['#FF8A3D', '#FFC24B'],
-  /** Soft pastel purple → blue → pink (connection trays). */
-  pastel: ['#7C5CFF', '#3D7BFF', '#FF6FB5'],
-  /** Teal → cyan (AI / planning headers). */
-  teal: ['#0EA5A5', '#22D3EE'],
-  /** Brand blue → violet. */
-  brand: ['#1A58FB', '#7C5CFF'],
-  /** Sunset warm. */
-  sunset: ['#FF6B6B', '#FF8E53'],
-  /** Cool indigo. */
-  indigo: ['#4F46E5', '#7C5CFF'],
+  /** Warm amber → orange (promotional / card accents). */
+  warm: ['#8C490E', '#AF5C12'],
+  /** Deep magenta → pink (connection trays). */
+  pastel: ['#66395A', '#D565A4', '#591B60'],
+  /** Deep teal → bright cyan (AI / planning headers). */
+  teal: ['#095C73', '#66AEBA'],
+  /** Brand blue → lighter brand blue (from the Trikern logo). */
+  brand: ['#1857FB', '#4074FB'],
+  /** Sunset red → deep red. */
+  sunset: ['#FB626B', '#B71545'],
+  /** Deep violet → blue. */
+  indigo: ['#3619B6', '#6D82E5'],
 } as const
 
 export type GradientName = keyof typeof gradients

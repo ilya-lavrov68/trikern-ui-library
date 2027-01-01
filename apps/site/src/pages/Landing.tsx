@@ -98,8 +98,8 @@ export function Landing() {
           </div>
         </div>
 
-        {/* Hero showcase — a glass surface over the ambient backdrop so the
-            blur + noise are actually visible, not a flat rectangle. */}
+        {/* Hero showcase — a glass surface over the vibrant ambient backdrop
+            so the blur + noise are actually visible, not a flat rectangle. */}
         <div className="mt-14">
           <GlassPanel
             strength="strong"
@@ -108,7 +108,7 @@ export function Landing() {
             className="overflow-hidden p-0"
           >
             <div className="grid grid-cols-1 md:grid-cols-3">
-              <Gradient name="pastel" className="flex flex-col justify-between p-8">
+              <Gradient name="brand" className="flex flex-col justify-between p-8">
                 <span className="text-sm font-semibold text-white/90">Brand gradient</span>
                 <BigNumber value="98.2" suffix="%" label="Coverage" size="md" tone="onGradient" />
               </Gradient>
@@ -119,7 +119,7 @@ export function Landing() {
                   <Badge variant="glass">Glass</Badge>
                 </div>
               </Gradient>
-              <Gradient name="warm" className="flex flex-col justify-between p-8">
+              <Gradient name="pastel" className="flex flex-col justify-between p-8">
                 <span className="text-sm font-semibold text-white/90">Metrics</span>
                 <BigNumber value="12.4k" label="Components" size="md" tone="onGradient" />
               </Gradient>

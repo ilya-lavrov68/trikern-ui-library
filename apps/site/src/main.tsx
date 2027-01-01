@@ -14,7 +14,7 @@ const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter basename={basename}>
-      <ThemeProvider>
+      <ThemeProvider defaultPreference="dark">
         <App />
       </ThemeProvider>
     </BrowserRouter>
