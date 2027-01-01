@@ -89,3 +89,21 @@ export {
 } from './components/Toast'
 export { InputGroup, InputGroupAddon, SearchField, inputGroupVariants, type InputGroupProps, type SearchFieldProps } from './components/InputGroup'
 export { CommandPalette, type CommandPaletteProps, type Command } from './components/CommandPalette'
+
+/* organisms & complex blocks */
+export { Dialog, DialogTrigger, DialogClose, DialogOverlay, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from './components/Dialog'
+export { Sheet, SheetTrigger, SheetClose, SheetOverlay, SheetContent, SheetHeader, SheetTitle, SheetDescription } from './components/Sheet'
+export { Sidebar, SidebarSection, SidebarNavItem, SidebarBrand, SidebarFooter } from './components/Sidebar'
+export { Navbar, NavbarBrand, NavbarNav, NavbarLink, NavbarActions } from './components/Navbar'
+export { PageHeader, SectionHeader, Footer } from './components/PageHeader'
+export { DataTable, type DataTableProps, type DataTableColumn } from './components/DataTable'
+export { Kanban, KanbanLane, KanbanCard, type KanbanProps, type KanbanLaneProps, type KanbanCardProps, type KanbanCardData, type KanbanLaneData } from './components/Kanban'
+export { Chat, ChatMessage, AIThinking, ChatComposer, type ChatProps, type ChatMessageProps, type ChatComposerProps, type ChatMessageData, type ChatRole } from './components/Chat'
+export { Wallet, WalletActions, TransactionRow, type WalletProps, type WalletActionsProps, type TransactionRowProps } from './components/Wallet'
+export { IntegrationCard, IntegrationGrid, type IntegrationCardProps, type IntegrationGridProps, type IntegrationStatus } from './components/IntegrationCard'
+
+/* layout helpers */
+export { Container, Stack, Flex, Grid, AspectRatio, ScrollArea, type ContainerProps, type StackProps, type FlexProps, type GridProps, type AspectRatioProps, type ScrollAreaProps } from './components/layout'
+
+/* landing blocks */
+export { Hero, Bento, BentoCell, CTA, type HeroProps, type BentoProps, type BentoCellProps, type CTAProps } from './components/Landing'
