@@ -107,3 +107,16 @@ export { Container, Stack, Flex, Grid, AspectRatio, ScrollArea, type ContainerPr
 
 /* landing blocks */
 export { Hero, Bento, BentoCell, CTA, type HeroProps, type BentoProps, type BentoCellProps, type CTAProps } from './components/Landing'
+
+/* Stage 5 — expanded coverage: overlays, data-entry, mobile & feedback */
+export { Popover, PopoverTrigger, PopoverAnchor, PopoverClose, PopoverContent, PopoverArrow, PopoverTitle, PopoverDescription } from './components/Popover'
+export { AlertDialog, AlertDialogTrigger, AlertDialogOverlay, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, AlertDialogCancel } from './components/AlertDialog'
+export { Combobox, type ComboboxProps, type ComboboxOption } from './components/Combobox'
+export { Carousel, type CarouselProps } from './components/Carousel'
+export { Stepper, type StepperProps, type StepperStep } from './components/Stepper'
+export { Rating, type RatingProps } from './components/Rating'
+export { List, ListItem, type ListProps, type ListItemProps } from './components/List'
+export { Timeline, TimelineItem, type TimelineProps, type TimelineItemProps, type TimelineItemData } from './components/Timeline'
+export { BottomNav, BottomNavItem, SafeArea, type BottomNavProps, type BottomNavItemProps, type SafeAreaProps } from './components/BottomNav'
+export { DatePicker, type DatePickerProps } from './components/DatePicker'
+export { useMediaQuery, useDebouncedValue, useControllable } from './hooks/useMediaQuery'

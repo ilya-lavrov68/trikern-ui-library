@@ -59,12 +59,17 @@ delivery. `@trikern/ui/styles` points at the Tailwind v4 stylesheet.
 `SearchField`, `CommandPalette`
 
 ### Organisms & complex blocks
-`Dialog`, `Sheet`, `Sidebar`, `Navbar`, `PageHeader` / `SectionHeader` /
-`Footer`, `DataTable`, `Kanban`, `Chat` / `ChatMessage` / `AIThinking` /
-`ChatComposer`, `Wallet` / `WalletActions` / `TransactionRow`,
-`IntegrationCard` / `IntegrationGrid`, layout helpers
+`Dialog`, `Sheet`, `AlertDialog`, `Popover`, `Combobox`, `Sidebar`, `Navbar`,
+`PageHeader` / `SectionHeader` / `Footer`, `DataTable`, `Kanban`, `Chat` /
+`ChatMessage` / `AIThinking` / `ChatComposer`, `Wallet` / `WalletActions` /
+`TransactionRow`, `IntegrationCard` / `IntegrationGrid`, `Carousel`,
+`Stepper`, `Rating`, `List` / `ListItem`, `Timeline` / `TimelineItem`,
+`DatePicker`, `BottomNav` / `BottomNavItem`, `SafeArea`, layout helpers
 (`Container` / `Stack` / `Flex` / `Grid` / `AspectRatio` / `ScrollArea`), and
 landing blocks (`Hero` / `Bento` / `BentoCell` / `CTA`).
+
+### Hooks
+`useTheme`, `useMediaQuery`, `useDebouncedValue`, `useControllable`
 
 ## The matte-glass effect
 
@@ -107,7 +112,7 @@ Linear for regular UI, Duotone for accents/special menus.
 ## Bundle
 
 Radix primitives are **externalized** (`peerDependencies`) and tree-shaken.
-The full ESM build is ~23 KB gzipped — per-component imports are far smaller.
+The full ESM build is ~29 KB gzipped — per-component imports are far smaller.
 
 ## Repository layout
 

@@ -467,7 +467,7 @@ The library aims for **WCAG 2.2 AA**:
 ## Bundle size
 
 Radix primitives are **not bundled** into the distribution — they are external
-and tree-shakeable. The full ESM bundle of all components is about **23 KB
+and tree-shakeable. The full ESM bundle of all components is about **29 KB
 gzipped**. Importing a single component costs even less: for example, `Button`
 is ~1.5 KB, `Badge` ~0.8 KB, `Card` ~0.8 KB (gzipped). Thanks to tree-shaking
 you only pay for what you actually use.
