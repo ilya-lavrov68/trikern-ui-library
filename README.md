@@ -12,6 +12,10 @@ blur + grain reads as matte/frosted. A 50/50 balance between soft modern
 
 ## Quick start
 
+> 📖 **Looking for a friendlier, in-depth guide?** See the bilingual
+> [`docs/GUIDE.md`](./docs/GUIDE.md) — a human-friendly walkthrough in both
+> Russian and English.
+
 ```bash
 npm install @trikern/ui
 # Radix primitives are peer dependencies — install once per app:
