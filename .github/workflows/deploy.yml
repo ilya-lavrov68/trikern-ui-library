@@ -1,0 +1,72 @@
+name: Deploy site to GitHub Pages
+
+on:
+  # Auto-deploy when work lands on main.
+  push:
+    branches: [main]
+  # Manual deploy from any branch (useful for previews of the current work).
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Required for the deploy-pages action to publish.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The site imports @trikern/react from its built dist/, so build the
+      # library first, then the site.
+      - name: Build @trikern/react
+        run: npm run build --workspace=@trikern/react
+
+      - name: Typecheck the site
+        run: npm run typecheck --workspace=@trikern/site
+
+      - name: Build the site
+        run: npm run build --workspace=@trikern/site
+        env:
+          # Served from https://ilya-lavrov68.github.io/trikern-ui-library/
+          DEPLOY_BASE: /trikern-ui-library/
+
+      # SPA fallback: GitHub Pages serves 404.html for unmatched paths, so
+      # copying index.html there lets deep links (/docs/...) boot the SPA and
+      # route client-side instead of returning a hard 404.
+      - name: Add SPA 404 fallback
+        run: cp apps/site/dist/index.html apps/site/dist/404.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/site/dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

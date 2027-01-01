@@ -146,6 +146,21 @@ The **site** (`apps/site`) is a Vite + React + react-router SPA that dogfoods
 documentation section with a sidebar and a top-popover navigation menu on
 mobile. Run it with `npm run site`.
 
+### Deploying to GitHub Pages
+
+The site is deployed to GitHub Pages via CI (`.github/workflows/deploy.yml`).
+The workflow builds `@trikern/react`, then the site with a `/trikern-ui-library/`
+base, adds an SPA 404 fallback, and publishes via `actions/deploy-pages`.
+
+1. In the GitHub repo, open **Settings → Pages → Build and deployment → Source**
+   and select **GitHub Actions**.
+2. The workflow runs automatically on pushes to `main`, or you can trigger it
+   manually from the **Actions** tab ("Deploy site to GitHub Pages → Run
+   workflow") from any branch.
+
+The deployed site lives at
+`https://ilya-lavrov68.github.io/trikern-ui-library/`.
+
 ## React Native
 
 `@trikern/react-native` brings the same matte-glass design system to mobile,
@@ -197,6 +212,7 @@ consistent across web and mobile.
 | `npm run dev` | Start Storybook on http://localhost:6006 |
 | `npm run site` | Start the landing + docs site on http://localhost:5173 |
 | `npm run site:build` | Build the landing + docs site |
+| `npm run site:preview` | Preview the production build locally |
 | `npm run typecheck` | Type-check all workspaces |
 | `npm run test` | Run unit tests |
 | `npm run tokens` | Regenerate colour scales from brand anchors |

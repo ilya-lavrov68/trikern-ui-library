@@ -92,3 +92,40 @@ apps/site/
 - Solar icons are imported from `@solar-icons/react/linear` (the linear family the
   library uses); the hamburger icon is `HamburgerMenuIcon` (there is no `MenuIcon`
   in the linear family).
+
+---
+
+## Stage 8b — GitHub Pages deployment via CI
+
+Added automated deployment of the site to **GitHub Pages** through GitHub Actions.
+
+### Changes
+- **`apps/site/vite.config.ts`** — `base` is now configurable via the `DEPLOY_BASE`
+  env var (default `/` for local dev/preview). The CI build sets
+  `DEPLOY_BASE=/trikern-ui-library/` so asset URLs align with the Pages subpath.
+- **`apps/site/src/main.tsx`** — `BrowserRouter` now derives its `basename` from
+  `import.meta.env.BASE_URL` (trailing slash stripped), so client-side routing works
+  under the `/trikern-ui-library` subpath on Pages while staying at root locally.
+- **`apps/site/src/vite-env.d.ts`** — added `vite/client` types so `import.meta.env`
+  is typed.
+- **`.github/workflows/deploy.yml`** — two-job workflow:
+  - `build`: checkout → `npm ci` → build `@trikern/react` (the site imports its
+    `dist/`) → typecheck the site → build the site with `DEPLOY_BASE` → copy
+    `index.html` → `404.html` (SPA fallback so deep links / refreshes on `/docs/…`
+    boot the SPA instead of a hard 404) → upload Pages artifact.
+  - `deploy`: `actions/deploy-pages` to the `github-pages` environment.
+
+### Triggers
+- Auto-deploy on push to `main`.
+- Manual deploy via `workflow_dispatch` from any branch (useful to preview the
+  current branch from the Actions tab).
+
+### Required repo setting
+GitHub Pages → Settings → **Build and deployment → Source → GitHub Actions** must be
+selected before the workflow can publish.
+
+### Verification
+- Deploy-mode build (`DEPLOY_BASE=/trikern-ui-library/`) succeeds; built `index.html`
+  references `/trikern-ui-library/assets/…`; `404.html` fallback created.
+- Local dev/preview still serves at root (`base=/`).
+- Root typecheck (all workspaces): 0 errors.

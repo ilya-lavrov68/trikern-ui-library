@@ -3,7 +3,13 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 
+// GitHub Pages serves the site from a subpath: https://<user>.github.io/<repo>/
+// When deploying, set DEPLOY_BASE=/<repo>/ so asset URLs and routing align.
+// Locally (dev / preview) it stays at the root: '/'.
+const base = process.env.DEPLOY_BASE ?? '/'
+
 export default defineConfig({
+  base,
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
