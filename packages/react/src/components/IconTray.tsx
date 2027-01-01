@@ -2,7 +2,7 @@ import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { gradients, type GradientName } from '@trikern/tokens'
 import { cn } from '../utils/cn'
-import { gradientCss, type GradientDirection } from './Gradient'
+import { Gradient, type GradientDirection } from './Gradient'
 import { Tooltip } from './Tooltip'
 
 /**
@@ -36,14 +36,15 @@ export interface IconTrayProps extends React.HTMLAttributes<HTMLDivElement>, Var
 
 export const IconTray = React.forwardRef<HTMLDivElement, IconTrayProps>(
   ({ className, overlay, name = 'pastel', direction = 'to-top-right', children, ...props }, ref) => (
-    <div
+    <Gradient
       ref={ref}
+      name={name}
+      direction={direction}
       className={cn(trayVariant({ overlay }), className)}
-      style={{ backgroundImage: gradientCss(name, direction) }}
       {...props}
     >
       {children}
-    </div>
+    </Gradient>
   ),
 )
 IconTray.displayName = 'IconTray'

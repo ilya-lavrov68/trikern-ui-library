@@ -2,7 +2,7 @@ import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../utils/cn'
 import { Skeleton } from './Skeleton'
-import { gradientCss } from './Gradient'
+import { Gradient } from './Gradient'
 import { type GradientName } from '@trikern/tokens'
 
 /**
@@ -96,12 +96,13 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
     )
     if (gradientRing) {
       return (
-        <span
+        <Gradient
+          name={gradientRing}
+          direction="to-top-right"
           className="inline-flex rounded-full p-[2px]"
-          style={{ backgroundImage: gradientCss(gradientRing, 'to-top-right') }}
         >
           {inner}
-        </span>
+        </Gradient>
       )
     }
     return inner
