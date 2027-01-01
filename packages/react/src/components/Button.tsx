@@ -12,7 +12,7 @@ const buttonVariants = cva(
   [
     'inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium',
     'rounded-[var(--tk-btn-radius)] px-[var(--tk-btn-padding-x)]',
-    'transition-[transform,background-color,box-shadow,border-color,opacity] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+    'transition-[background-color,box-shadow,border-color,opacity] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
     'focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--tk-focus-ring)]',
     'disabled:pointer-events-none disabled:opacity-[0.45]',
     'select-none [&_svg]:pointer-events-none',
@@ -23,17 +23,17 @@ const buttonVariants = cva(
         /** Solid brand blue. */
         primary: [
           'bg-[color:var(--tk-primary)] text-[color:var(--tk-primary-text)] shadow-[var(--tk-shadow-sm)]',
-          'hover:bg-[color:var(--tk-primary-hover)] active:bg-[color:var(--tk-primary-active)] active:translate-y-px',
+          'hover:bg-[color:var(--tk-primary-hover)] active:bg-[color:var(--tk-primary-active)]',
         ],
         /** Solid ink surface. */
         secondary: [
           'bg-[color:var(--tk-surface-raised)] text-[color:var(--tk-text-primary)] border border-[color:var(--tk-border-strong)] shadow-[var(--tk-shadow-xs)]',
-          'hover:bg-[color:var(--tk-surface-sunken)] active:translate-y-px',
+          'hover:bg-[color:var(--tk-surface-sunken)] active:bg-[color:var(--tk-surface-sunken)]',
         ],
         /** Solid brand blue, full-strength emphasis for single primary actions. */
         solid: [
           'bg-[color:var(--tk-primary)] text-[color:var(--tk-primary-text)] shadow-[var(--tk-shadow-md)]',
-          'hover:bg-[color:var(--tk-primary-hover)] active:translate-y-px',
+          'hover:bg-[color:var(--tk-primary-hover)] active:bg-[color:var(--tk-primary-active)]',
         ],
         /** Transparent, hover reveals a soft tint. */
         ghost: [
@@ -43,25 +43,25 @@ const buttonVariants = cva(
         /** Subtle tinted fill. */
         soft: [
           'bg-[color:var(--tk-primary-soft)] text-[color:var(--tk-primary-soft-text)]',
-          'hover:bg-[color:var(--tk-primary-soft)]/70 active:translate-y-px',
+          'hover:bg-[color:var(--tk-primary-soft)]/70 active:bg-[color:var(--tk-primary-soft)]/60',
         ],
         /** Transparent with a clear border. */
         outline: [
           'bg-transparent text-[color:var(--tk-text-primary)] border border-[color:var(--tk-border-strong)]',
-          'hover:bg-[color:var(--tk-surface-raised)] active:translate-y-px',
+          'hover:bg-[color:var(--tk-surface-raised)] active:bg-[color:var(--tk-surface-sunken)]',
         ],
         destructive: [
           'bg-[color:var(--tk-danger)] text-white shadow-[var(--tk-shadow-sm)]',
-          'hover:bg-[color:var(--tk-danger-hover)] active:translate-y-px',
+          'hover:bg-[color:var(--tk-danger-hover)] active:bg-[color:var(--tk-danger)]',
         ],
         'outline-destructive': [
           'bg-transparent text-[color:var(--tk-danger)] border border-[color:var(--tk-danger)]',
-          'hover:bg-[color:var(--tk-danger-soft)] active:translate-y-px',
+          'hover:bg-[color:var(--tk-danger-soft)] active:bg-[color:var(--tk-danger-soft)]',
         ],
         /** Matte-glass surface for floating / overlaid actions. */
         glass: [
           'tk-glass text-[color:var(--tk-text-primary)]',
-          'hover:bg-[color:var(--tk-glass-bg-strong)] active:translate-y-px',
+          'hover:bg-[color:var(--tk-glass-bg-strong)] active:bg-[color:var(--tk-glass-bg-strong)]',
         ],
       },
       size: {

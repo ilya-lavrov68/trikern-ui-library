@@ -90,10 +90,10 @@ export const brand: Category = {
     {
       slug: 'icon-tray',
       title: 'IconTray',
-      description: 'A gradient tray of circular app-icon buttons for connections.',
+      description: 'A translucent patch of circular app-icon buttons for connections.',
       Example: () => (
         <Preview>
-          <IconTray name="pastel" className="w-80">
+          <IconTray className="w-80">
             <div className="flex flex-wrap justify-center gap-3">
               <IconTrayItem label="ClickUp" badge="Connect ClickUp" active icon={<BoxIcon size={20} />} />
               <IconTrayItem label="GitHub" badge="Connect GitHub" icon={<FolderIcon size={20} />} />
@@ -102,7 +102,7 @@ export const brand: Category = {
           </IconTray>
         </Preview>
       ),
-      usage: `<IconTray name="pastel" className="w-80">
+      usage: `<IconTray className="w-80">
   <IconTrayItem label="GitHub" badge="Connect GitHub" icon={<FolderIcon />} />
 </IconTray>`,
     },
@@ -145,11 +145,11 @@ export const brand: Category = {
     {
       slug: 'agent-card',
       title: 'AgentCard',
-      description: 'An AI interaction card with a gradient header and thinking state.',
+      description: 'An AI interaction card with a translucent header and thinking state.',
       Example: () => (
         <Preview>
           <div className="w-96">
-            <AgentCard header="User Query" headerTrailing="⚙ Single Agent" gradientName="teal" thinking>
+            <AgentCard header="User Query" headerTrailing="⚙ Single Agent" thinking>
               <p className="text-sm text-[color:var(--tk-text-secondary)]">
                 Generating a plan based on your request and available connections.
               </p>
@@ -160,7 +160,6 @@ export const brand: Category = {
       usage: `<AgentCard
   header="User Query"
   headerTrailing="Single Agent"
-  gradientName="teal"
   thinking
 >
   <p>Thinking…</p>

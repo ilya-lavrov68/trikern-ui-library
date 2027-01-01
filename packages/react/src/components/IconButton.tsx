@@ -11,18 +11,18 @@ import { Icon, type IconProps } from './Icon'
 const iconButtonVariants = cva(
   [
     'inline-flex items-center justify-center rounded-[var(--radius-lg)]',
-    'transition-[transform,background-color,color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+    'transition-[background-color,color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
     'focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--tk-focus-ring)]',
     'disabled:pointer-events-none disabled:opacity-[0.45]',
   ],
   {
     variants: {
       variant: {
-        ghost: 'text-[color:var(--tk-text-secondary)] hover:bg-[color:var(--tk-primary-soft)] hover:text-[color:var(--tk-primary-soft-text)] active:translate-y-px',
-        soft: 'bg-[color:var(--tk-primary-soft)] text-[color:var(--tk-primary-soft-text)] hover:bg-[color:var(--tk-primary-soft)]/70 active:translate-y-px',
-        outline: 'border border-[color:var(--tk-border-strong)] text-[color:var(--tk-text-primary)] hover:bg-[color:var(--tk-surface-raised)] active:translate-y-px',
-        glass: 'tk-glass text-[color:var(--tk-text-primary)] hover:bg-[color:var(--tk-glass-bg-strong)] active:translate-y-px',
-        destructive: 'text-[color:var(--tk-danger)] hover:bg-[color:var(--tk-danger-soft)] active:translate-y-px',
+        ghost: 'text-[color:var(--tk-text-secondary)] hover:bg-[color:var(--tk-primary-soft)] hover:text-[color:var(--tk-primary-soft-text)] active:bg-[color:var(--tk-primary-soft)]',
+        soft: 'bg-[color:var(--tk-primary-soft)] text-[color:var(--tk-primary-soft-text)] hover:bg-[color:var(--tk-primary-soft)]/70 active:bg-[color:var(--tk-primary-soft)]/60',
+        outline: 'border border-[color:var(--tk-border-strong)] text-[color:var(--tk-text-primary)] hover:bg-[color:var(--tk-surface-raised)] active:bg-[color:var(--tk-surface-sunken)]',
+        glass: 'tk-glass text-[color:var(--tk-text-primary)] hover:bg-[color:var(--tk-glass-bg-strong)] active:bg-[color:var(--tk-glass-bg-strong)]',
+        destructive: 'text-[color:var(--tk-danger)] hover:bg-[color:var(--tk-danger-soft)] active:bg-[color:var(--tk-danger-soft)]',
       },
       size: {
         sm: 'h-9 w-9',
