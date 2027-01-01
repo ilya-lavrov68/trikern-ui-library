@@ -40,3 +40,52 @@ export { Label, HelperText, ErrorText, labelVariants, type LabelProps } from './
 export { Input, Textarea, inputVariants, type InputProps, type TextareaProps } from './components/Input'
 export { Kbd, kbdVariants, type KbdProps } from './components/Kbd'
 export { Tooltip, type TooltipProps } from './components/Tooltip'
+
+/* molecules / patterns */
+export {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardBody,
+  CardFooter,
+  cardVariants,
+  type CardProps,
+} from './components/Card'
+export { ButtonGroup, ToggleGroup, buttonGroupVariants, type ButtonGroupProps, type ToggleGroupProps } from './components/ButtonGroup'
+export { SegmentedControl, type SegmentedControlProps } from './components/SegmentedControl'
+export { Alert, alertVariants, type AlertProps } from './components/Alert'
+export { EmptyState, type EmptyStateProps } from './components/EmptyState'
+export { Stat, statVariants, type StatProps } from './components/Stat'
+export { Breadcrumb, Pagination, type BreadcrumbProps, type PaginationProps } from './components/Breadcrumb'
+export { Tabs, TabsList, TabsTrigger, TabsContent, type TabsProps } from './components/Tabs'
+export { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionContent, type AccordionProps } from './components/Accordion'
+export {
+  DropdownMenu,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  type DropdownMenuProps,
+} from './components/DropdownMenu'
+export {
+  Select,
+  SelectGroup,
+  SelectLabel,
+  SelectItem,
+  SelectSeparator,
+  selectTriggerVariants,
+  type SelectProps,
+} from './components/Select'
+export {
+  Toast,
+  ToastTitle,
+  ToastDescription,
+  ToastProvider,
+  Toaster,
+  useToast,
+  toastVariant,
+  type ToastData,
+} from './components/Toast'
+export { InputGroup, InputGroupAddon, SearchField, inputGroupVariants, type InputGroupProps, type SearchFieldProps } from './components/InputGroup'
+export { CommandPalette, type CommandPaletteProps, type Command } from './components/CommandPalette'

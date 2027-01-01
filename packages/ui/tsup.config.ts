@@ -8,7 +8,7 @@ export default defineConfig({
   sourcemap: true,
   treeshake: true,
   splitting: false,
-  external: ['react', 'react-dom', 'react/jsx-runtime'],
+  external: ['react', 'react-dom', 'react/jsx-runtime', /^@radix-ui\//],
   esbuildOptions(options) {
     options.target = 'es2020'
     options.legalComments = 'none'
