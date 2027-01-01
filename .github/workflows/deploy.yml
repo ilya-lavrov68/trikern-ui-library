@@ -28,14 +28,17 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      # The site imports @trikern/react from its built dist/, so build the
-      # library first, then the site.
+      # Build in dependency order. @trikern/react bundles @trikern/tokens, so
+      # the tokens dist must exist before the react build can resolve it.
+      - name: Build @trikern/tokens
+        run: npm run build --workspace=@trikern/tokens
+
       - name: Build @trikern/react
         run: npm run build --workspace=@trikern/react
 
