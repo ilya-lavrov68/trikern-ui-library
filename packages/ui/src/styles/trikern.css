@@ -1,0 +1,390 @@
+/**
+ * Trikern UI — design tokens
+ * ---------------------------------------------------------------------------
+ * Three layers:
+ *   1. Primitives  — raw values (colour scales, radii, motion, blur…)
+ *   2. Semantic    — surface / glass / primary / muted / status (light + dark)
+ *   3. Component   — component-specific aliases
+ *
+ * The matte-glass signature = backdrop blur + a subtle noise texture.
+ * Noise is mandatory: blur alone reads as "glossy", blur + grain reads as
+ * "matte / frosted".
+ */
+@import 'tailwindcss';
+
+@theme inline {
+  /* ---- Layer 1 · primitives ------------------------------------------- */
+  --color-brand-blue: #1a58fb;
+  --color-brand-ink: #1d1b20;
+  --color-brand-white: #ffffff;
+
+  --color-blue-50: #eef5ff;
+  --color-blue-100: #d9e7ff;
+  --color-blue-200: #b9d2ff;
+  --color-blue-300: #8fb6ff;
+  --color-blue-400: #6395ff;
+  --color-blue-500: #1a58fb;
+  --color-blue-600: #1f4abd;
+  --color-blue-700: #204198;
+  --color-blue-800: #213670;
+  --color-blue-900: #202b4b;
+  --color-blue-950: #1e2233;
+
+  --color-neutral-50: #f3f3f4;
+  --color-neutral-100: #e5e5e6;
+  --color-neutral-200: #d1d1d2;
+  --color-neutral-300: #b4b3b5;
+  --color-neutral-400: #929194;
+  --color-neutral-500: #737175;
+  --color-neutral-600: #58575b;
+  --color-neutral-700: #434246;
+  --color-neutral-800: #333236;
+  --color-neutral-900: #28262b;
+  --color-neutral-950: #1d1b20;
+
+  --color-success-50: #f1f9f4;
+  --color-success-100: #e0f1e6;
+  --color-success-200: #c4e5d1;
+  --color-success-300: #a0d5b6;
+  --color-success-400: #77c399;
+  --color-success-500: #12a66b;
+  --color-success-600: #277f57;
+  --color-success-700: #2a684b;
+  --color-success-800: #294f3d;
+  --color-success-900: #253730;
+  --color-success-950: #212727;
+
+  --color-warning-50: #fdf8ec;
+  --color-warning-100: #faefcf;
+  --color-warning-200: #f5df9d;
+  --color-warning-300: #efc964;
+  --color-warning-400: #e9b43a;
+  --color-warning-500: #e0a11b;
+  --color-warning-600: #c68a14;
+  --color-warning-700: #a56e12;
+  --color-warning-800: #855413;
+  --color-warning-900: #6e4514;
+  --color-warning-950: #40250a;
+
+  --color-danger-50: #fdf1f1;
+  --color-danger-100: #fbe3e3;
+  --color-danger-200: #f6c9c9;
+  --color-danger-300: #efa3a3;
+  --color-danger-400: #e87a7a;
+  --color-danger-500: #e5484d;
+  --color-danger-600: #cf3a3f;
+  --color-danger-700: #ad2f34;
+  --color-danger-800: #8e282d;
+  --color-danger-900: #762427;
+  --color-danger-950: #421113;
+
+  --color-info-50: #eef4ff;
+  --color-info-100: #dbe7ff;
+  --color-info-200: #bcd3ff;
+  --color-info-300: #92b4ff;
+  --color-info-400: #6390ff;
+  --color-info-500: #3d7bff;
+  --color-info-600: #2f62e6;
+  --color-info-700: #274ec4;
+  --color-info-800: #22409e;
+  --color-info-900: #1f387f;
+  --color-info-950: #14224a;
+
+  --color-violet-50: #f3f0ff;
+  --color-violet-100: #e8e2ff;
+  --color-violet-200: #d1c4ff;
+  --color-violet-300: #b49bff;
+  --color-violet-400: #9a72ff;
+  --color-violet-500: #7c5cff;
+  --color-violet-600: #6a45e8;
+  --color-violet-700: #5a36c9;
+  --color-violet-800: #4a2ea2;
+  --color-violet-900: #3d2b7f;
+  --color-violet-950: #23164a;
+
+  /* ---- radii (large, generous — a Trikern signature) ------------------- */
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.125rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-3xl: 2.75rem;
+  --radius-pill: 999px;
+
+  /* ---- shadows -------------------------------------------------------- */
+  --shadow-xs: 0 1px 2px rgb(29 27 32 / 0.05);
+  --shadow-sm: 0 2px 8px -2px rgb(29 27 32 / 0.08);
+  --shadow-md: 0 8px 24px -8px rgb(29 27 32 / 0.14);
+  --shadow-lg: 0 16px 48px -12px rgb(29 27 32 / 0.2);
+  --shadow-xl: 0 32px 80px -16px rgb(29 27 32 / 0.28);
+  --shadow-glass: 0 8px 32px -8px rgb(29 27 32 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.35);
+
+  /* ---- motion --------------------------------------------------------- */
+  --duration-instant: 80ms;
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 360ms;
+  --duration-slower: 560ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+
+  /* ---- blur (matte glass) -------------------------------------------- */
+  --blur-glass-sm: 10px;
+  --blur-glass: 18px;
+  --blur-glass-lg: 28px;
+  --blur-glass-xl: 44px;
+
+  /* ---- typography ----------------------------------------------------- */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Sora', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* ========================================================================= */
+/* Layer 2 · semantic tokens (light + dark)                                  */
+/* ========================================================================= */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* surfaces */
+  --tk-surface-base: #f7f7f8;
+  --tk-surface-raised: #ffffff;
+  --tk-surface-sunken: #efeff0;
+  --tk-surface-overlay: #ffffff;
+  --tk-surface-inverse: #1d1b20;
+
+  /* glass (matte) */
+  --tk-glass-bg: rgb(255 255 255 / 0.62);
+  --tk-glass-bg-strong: rgb(255 255 255 / 0.78);
+  --tk-glass-bg-soft: rgb(255 255 255 / 0.45);
+  --tk-glass-border: rgb(255 255 255 / 0.55);
+  --tk-glass-tint: rgb(238 245 255 / 0.35);
+  --tk-glass-noise-opacity: 0.5;
+
+  /* borders */
+  --tk-border: #e5e5e6;
+  --tk-border-strong: #d1d1d2;
+  --tk-border-subtle: #f0eff0;
+
+  /* text */
+  --tk-text-primary: #1d1b20;
+  --tk-text-secondary: #58575b;
+  --tk-text-tertiary: #929194;
+  --tk-text-inverse: #ffffff;
+  --tk-text-disabled: #b4b3b5;
+
+  /* primary */
+  --tk-primary: #1a58fb;
+  --tk-primary-hover: #1f4abd;
+  --tk-primary-active: #204198;
+  --tk-primary-text: #ffffff;
+  --tk-primary-soft: #eef5ff;
+  --tk-primary-soft-text: #204198;
+  --tk-primary-ring: rgb(26 88 251 / 0.35);
+
+  /* status */
+  --tk-success: #12a66b;
+  --tk-success-soft: #f1f9f4;
+  --tk-success-soft-text: #277f57;
+  --tk-warning: #e0a11b;
+  --tk-warning-soft: #fdf8ec;
+  --tk-warning-soft-text: #a56e12;
+  --tk-danger: #e5484d;
+  --tk-danger-hover: #cf3a3f;
+  --tk-danger-soft: #fdf1f1;
+  --tk-danger-soft-text: #ad2f34;
+  --tk-info: #3d7bff;
+  --tk-info-soft: #eef4ff;
+  --tk-info-soft-text: #274ec4;
+
+  /* focus */
+  --tk-focus-ring: rgb(26 88 251 / 0.45);
+
+  /* shadows (theme-aware) */
+  --tk-shadow-xs: 0 1px 2px rgb(29 27 32 / 0.05);
+  --tk-shadow-sm: 0 2px 8px -2px rgb(29 27 32 / 0.08);
+  --tk-shadow-md: 0 8px 24px -8px rgb(29 27 32 / 0.14);
+  --tk-shadow-lg: 0 16px 48px -12px rgb(29 27 32 / 0.2);
+  --tk-shadow-xl: 0 32px 80px -16px rgb(29 27 32 / 0.28);
+  --tk-shadow-glass: 0 8px 32px -8px rgb(29 27 32 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --tk-surface-base: #141215;
+  --tk-surface-raised: #1d1b20;
+  --tk-surface-sunken: #100e11;
+  --tk-surface-overlay: #232126;
+  --tk-surface-inverse: #f7f7f8;
+
+  --tk-glass-bg: rgb(29 27 32 / 0.55);
+  --tk-glass-bg-strong: rgb(29 27 32 / 0.72);
+  --tk-glass-bg-soft: rgb(29 27 32 / 0.4);
+  --tk-glass-border: rgb(255 255 255 / 0.12);
+  --tk-glass-tint: rgb(26 88 251 / 0.08);
+  --tk-glass-noise-opacity: 0.35;
+
+  --tk-border: #333236;
+  --tk-border-strong: #434246;
+  --tk-border-subtle: #28262b;
+
+  --tk-text-primary: #f7f7f8;
+  --tk-text-secondary: #b4b3b5;
+  --tk-text-tertiary: #737175;
+  --tk-text-inverse: #1d1b20;
+  --tk-text-disabled: #58575b;
+
+  --tk-primary: #3d7bff;
+  --tk-primary-hover: #6390ff;
+  --tk-primary-active: #92b4ff;
+  --tk-primary-text: #ffffff;
+  --tk-primary-soft: rgb(26 88 251 / 0.16);
+  --tk-primary-soft-text: #b9d2ff;
+  --tk-primary-ring: rgb(61 123 255 / 0.5);
+
+  --tk-success: #3ecf8e;
+  --tk-success-soft: rgb(18 166 107 / 0.16);
+  --tk-success-soft-text: #a0d5b6;
+  --tk-warning: #efc964;
+  --tk-warning-soft: rgb(224 161 27 / 0.16);
+  --tk-warning-soft-text: #f5df9d;
+  --tk-danger: #f08a8d;
+  --tk-danger-hover: #efa3a3;
+  --tk-danger-soft: rgb(229 72 77 / 0.16);
+  --tk-danger-soft-text: #f6c9c9;
+  --tk-info: #6390ff;
+  --tk-info-soft: rgb(61 123 255 / 0.16);
+  --tk-info-soft-text: #bcd3ff;
+
+  --tk-focus-ring: rgb(61 123 255 / 0.55);
+
+  --tk-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+  --tk-shadow-sm: 0 2px 8px -2px rgb(0 0 0 / 0.45);
+  --tk-shadow-md: 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --tk-shadow-lg: 0 16px 48px -12px rgb(0 0 0 / 0.6);
+  --tk-shadow-xl: 0 32px 80px -16px rgb(0 0 0 / 0.7);
+  --tk-shadow-glass: 0 8px 32px -8px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+/* ========================================================================= */
+/* Layer 3 · component tokens                                              */
+/* ========================================================================= */
+
+:root {
+  /* button */
+  --tk-btn-radius: var(--radius-lg);
+  --tk-btn-height-sm: 2.25rem;
+  --tk-btn-height-md: 2.75rem;
+  --tk-btn-height-lg: 3.25rem;
+  --tk-btn-padding-x: 1.375rem;
+
+  /* input */
+  --tk-input-radius: var(--radius-md);
+  --tk-input-height: 2.75rem;
+  --tk-input-bg: var(--tk-surface-raised);
+  --tk-input-border: var(--tk-border);
+  --tk-input-border-hover: var(--tk-border-strong);
+  --tk-input-border-focus: var(--tk-primary);
+  --tk-input-ring: var(--tk-primary-ring);
+
+  /* card */
+  --tk-card-radius: var(--radius-xl);
+  --tk-card-padding: 1.5rem;
+  --tk-card-bg: var(--tk-surface-raised);
+  --tk-card-border: var(--tk-border);
+
+  /* overlay (dialog / menu / popover) */
+  --tk-overlay-radius: var(--radius-xl);
+  --tk-overlay-bg: var(--tk-glass-bg-strong);
+  --tk-overlay-border: var(--tk-glass-border);
+  --tk-scrim: rgb(20 18 21 / 0.45);
+
+  /* z-index */
+  --tk-z-dropdown: 1000;
+  --tk-z-sticky: 1100;
+  --tk-z-overlay: 1200;
+  --tk-z-modal: 1300;
+  --tk-z-toast: 1400;
+  --tk-z-tooltip: 1500;
+}
+
+/* ========================================================================= */
+/* Matte glass — blur + noise (mandatory pairing)                            */
+/* ========================================================================= */
+
+/**
+ * SVG fractal-noise tile. Rendered as a background layer on top of the
+ * backdrop blur so the surface reads as frosted matte glass rather than
+ * glossy blur. Opacity is tuned per theme via --tk-glass-noise-opacity.
+ */
+.tk-glass {
+  position: relative;
+  background-color: var(--tk-glass-bg);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(1.4);
+  backdrop-filter: blur(var(--blur-glass)) saturate(1.4);
+  border: 1px solid var(--tk-glass-border);
+}
+
+.tk-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--tk-glass-noise-opacity);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.tk-glass--soft {
+  background-color: var(--tk-glass-bg-soft);
+  -webkit-backdrop-filter: blur(var(--blur-glass-sm)) saturate(1.3);
+  backdrop-filter: blur(var(--blur-glass-sm)) saturate(1.3);
+}
+
+.tk-glass--strong {
+  background-color: var(--tk-glass-bg-strong);
+  -webkit-backdrop-filter: blur(var(--blur-glass-lg)) saturate(1.5);
+  backdrop-filter: blur(var(--blur-glass-lg)) saturate(1.5);
+}
+
+/* ========================================================================= */
+/* Motion helpers                                                          */
+/* ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ========================================================================= */
+/* Base                                                                    */
+/* ========================================================================= */
+
+.tk-root {
+  font-family: var(--font-sans);
+  background-color: var(--tk-surface-base);
+  color: var(--tk-text-primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tk-focus-ring {
+  outline: none;
+}
+.tk-focus-ring:focus-visible {
+  box-shadow: 0 0 0 3px var(--tk-focus-ring);
+}
