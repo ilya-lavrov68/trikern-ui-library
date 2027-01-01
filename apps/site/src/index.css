@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "@trikern/react/styles";
+
+/* Fonts (Inter body, Sora display) — the trikern.css --font-* vars point at these */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/sora";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--tk-surface-base);
+  color: var(--tk-text-primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Soft ambient backdrop behind the matte-glass surfaces of the site itself */
+.site-backdrop {
+  background-color: var(--tk-surface-base);
+  background-image:
+    radial-gradient(60rem 40rem at 12% -8%, rgb(26 88 251 / 0.10), transparent 60%),
+    radial-gradient(50rem 36rem at 92% 0%, rgb(124 92 255 / 0.10), transparent 55%),
+    radial-gradient(44rem 32rem at 50% 110%, rgb(14 165 165 / 0.08), transparent 60%);
+}
+
+/* Subtle top hairline for the sticky header */
+.site-header-border {
+  border-bottom: 1px solid var(--tk-border);
+}
+
+/* Code block surface used in the docs */
+.site-code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  background-color: var(--tk-surface-sunken);
+  color: var(--tk-text-secondary);
+  border: 1px solid var(--tk-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.125rem;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* Active docs sidebar link */
+.docs-nav-link {
+  color: var(--tk-text-secondary);
+  transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+.docs-nav-link:hover {
+  color: var(--tk-text-primary);
+  background-color: var(--tk-surface-sunken);
+}
+.docs-nav-link[data-active="true"] {
+  color: var(--tk-text-primary);
+  background-color: var(--tk-primary-soft);
+  font-weight: 600;
+}

@@ -9,11 +9,15 @@
     "packages/react",
     "packages/react-native",
     "packages/tokens",
-    "apps/storybook"
+    "apps/storybook",
+    "apps/site"
   ],
   "scripts": {
-    "build": "npm run build --workspace=@trikern/react",
+    "build": "npm run build --workspace=@trikern/react && npm run build --workspace=@trikern/site",
     "dev": "npm run dev --workspace=@trikern/storybook",
+    "site": "npm run dev --workspace=@trikern/site",
+    "site:build": "npm run build --workspace=@trikern/site",
+    "site:preview": "npm run preview --workspace=@trikern/site",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspace=@trikern/react",
     "tokens": "node scripts/generate-tokens.mjs",

@@ -132,6 +132,7 @@ packages/tokens/       @trikern/tokens — shared design tokens (single source o
 packages/react/        @trikern/react — web components (React 19 + Tailwind CSS v4)
 packages/react-native/ @trikern/react-native — mobile components (React Native)
 apps/storybook/        Storybook 11 playground + docs (for the web package)
+apps/site/             Landing + documentation site (Vite + React + react-router)
 scripts/               token generators
 ```
 
@@ -139,6 +140,11 @@ The web (`@trikern/react`) and mobile (`@trikern/react-native`) packages share
 the **same design language** via `@trikern/tokens`: identical brand/status
 colours, radii, spacing, motion and typography — so a screen looks coherent
 across desktop and mobile.
+
+The **site** (`apps/site`) is a Vite + React + react-router SPA that dogfoods
+`@trikern/react`: a clean landing page describing the library, plus a full
+documentation section with a sidebar and a top-popover navigation menu on
+mobile. Run it with `npm run site`.
 
 ## React Native
 
@@ -189,6 +195,8 @@ consistent across web and mobile.
 |---|---|
 | `npm run build` | Build `@trikern/react` (ESM + CJS + types) |
 | `npm run dev` | Start Storybook on http://localhost:6006 |
+| `npm run site` | Start the landing + docs site on http://localhost:5173 |
+| `npm run site:build` | Build the landing + docs site |
 | `npm run typecheck` | Type-check all workspaces |
 | `npm run test` | Run unit tests |
 | `npm run tokens` | Regenerate colour scales from brand anchors |
