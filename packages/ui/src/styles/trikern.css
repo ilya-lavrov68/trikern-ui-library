@@ -388,3 +388,70 @@
 .tk-focus-ring:focus-visible {
   box-shadow: 0 0 0 3px var(--tk-focus-ring);
 }
+
+/* ========================================================================= */
+/* Keyframes                                                               */
+/* ========================================================================= */
+
+@keyframes tk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tk-shimmer {
+  0% {
+    background-position: -468px 0;
+  }
+  100% {
+    background-position: 468px 0;
+  }
+}
+
+/* ========================================================================= */
+/* Range slider (native input, appearance: none)                           */
+/* ========================================================================= */
+
+.tk-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1.75rem;
+  border-radius: 999px;
+}
+
+.tk-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1.25rem;
+  width: 1.25rem;
+  border-radius: 999px;
+  background: var(--tk-primary);
+  border: 2px solid var(--tk-surface-raised);
+  box-shadow: var(--tk-shadow-sm);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-spring);
+}
+
+.tk-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.tk-range::-webkit-slider-thumb:focus-visible {
+  box-shadow: 0 0 0 3px var(--tk-focus-ring);
+}
+
+.tk-range::-moz-range-thumb {
+  height: 1.25rem;
+  width: 1.25rem;
+  border-radius: 999px;
+  background: var(--tk-primary);
+  border: 2px solid var(--tk-surface-raised);
+  box-shadow: var(--tk-shadow-sm);
+  cursor: pointer;
+}
+
+.tk-range::-moz-range-track {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: transparent;
+}
