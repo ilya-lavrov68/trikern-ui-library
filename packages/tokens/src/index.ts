@@ -38,6 +38,27 @@ export const colors = {
 } as const
 
 /* ------------------------------------------------------------------ *
+ * Gradients — soft, used sparingly (per the brand references).
+ * Each gradient is an ordered list of colour stops.
+ * ------------------------------------------------------------------ */
+export const gradients = {
+  /** Warm orange → yellow (promotional / card accents). */
+  warm: ['#FF8A3D', '#FFC24B'],
+  /** Soft pastel purple → blue → pink (connection trays). */
+  pastel: ['#7C5CFF', '#3D7BFF', '#FF6FB5'],
+  /** Teal → cyan (AI / planning headers). */
+  teal: ['#0EA5A5', '#22D3EE'],
+  /** Brand blue → violet. */
+  brand: ['#1A58FB', '#7C5CFF'],
+  /** Sunset warm. */
+  sunset: ['#FF6B6B', '#FF8E53'],
+  /** Cool indigo. */
+  indigo: ['#4F46E5', '#7C5CFF'],
+} as const
+
+export type GradientName = keyof typeof gradients
+
+/* ------------------------------------------------------------------ *
  * Radii — large & generous, a Trikern signature (values in dp/px)
  * ------------------------------------------------------------------ */
 export const radii = {
@@ -150,6 +171,7 @@ export const tokens = {
   brand,
   status,
   colors,
+  gradients,
   radii,
   spacing,
   motion,

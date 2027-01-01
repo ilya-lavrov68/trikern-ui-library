@@ -120,3 +120,14 @@ export { Timeline, TimelineItem, type TimelineProps, type TimelineItemProps, typ
 export { BottomNav, BottomNavItem, SafeArea, type BottomNavProps, type BottomNavItemProps, type SafeAreaProps } from './components/BottomNav'
 export { DatePicker, type DatePickerProps } from './components/DatePicker'
 export { useMediaQuery, useDebouncedValue, useControllable } from './hooks/useMediaQuery'
+
+/* Stage 7 — brand-reference patterns: gradients, wallet, onboarding, AI, content */
+export { Gradient, gradientCss, type GradientProps, type GradientDirection } from './components/Gradient'
+export { GradientCard, type GradientCardProps } from './components/GradientCard'
+export { Checklist, ChecklistItem, checklistItemVariant, type ChecklistProps, type ChecklistItemProps } from './components/Checklist'
+export { IconTray, IconTrayItem, type IconTrayProps, type IconTrayItemProps } from './components/IconTray'
+export { PromoCard, promoVariant, type PromoCardProps } from './components/PromoCard'
+export { AssetRow, assetRowVariant, type AssetRowProps } from './components/AssetRow'
+export { AgentCard, agentHeaderVariant, type AgentCardProps } from './components/AgentCard'
+export { BigNumber, bigNumberVariant, type BigNumberProps } from './components/BigNumber'
+export { ProgressCard, type ProgressCardProps } from './components/ProgressCard'

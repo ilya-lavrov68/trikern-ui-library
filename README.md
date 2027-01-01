@@ -68,6 +68,13 @@ delivery. `@trikern/react/styles` points at the Tailwind v4 stylesheet.
 (`Container` / `Stack` / `Flex` / `Grid` / `AspectRatio` / `ScrollArea`), and
 landing blocks (`Hero` / `Bento` / `BentoCell` / `CTA`).
 
+### Brand-reference patterns (Stage 7)
+`Gradient` / `GradientCard`, `BigNumber`, `Checklist` / `ChecklistItem`, `IconTray` /
+`IconTrayItem`, `PromoCard`, `AssetRow`, `AgentCard` / `AgentThinking`,
+`ProgressCard` — plus gradient-ring `Avatar` (`ring` + `gradientRing`). These mirror
+the wallet / fintech / AI-planning reference mockups and ship in **both** the web and
+React Native packages.
+
 ### Hooks
 `useTheme`, `useMediaQuery`, `useDebouncedValue`, `useControllable`
 
@@ -90,6 +97,8 @@ Exposed as `@trikern/react/tokens`:
 - **Brand:** blue `#1A58FB`, ink `#1D1B20`, white `#FFFFFF`
 - **Status:** success `#12A66B`, warning `#E0A11B`, danger `#E5484D`,
   info `#3D7BFF`, violet `#7C5CFF`
+- **Gradients:** `warm`, `pastel`, `teal`, `brand`, `sunset`, `indigo` (ordered
+  colour-stop arrays) — used on brand-highlight surfaces
 - **Radii** (large & generous — a Trikern signature): `xs` → `3xl` + `pill`
 - **Motion:** durations (`instant` → `slower`) and easings (`out`, `inOut`,
   `spring`, `emphasized`)
@@ -161,7 +170,10 @@ export function App() {
 **Mobile-first components** align with device-mockup references: `BottomNav`
 (bottom tab bar), `SafeArea` (notch / home-indicator insets), `Sheet`
 (bottom drawer), plus the core atoms — `Button`, `Card`, `Input`, `Badge`,
-`Switch`, `Avatar`, `GlassPanel` and layout helpers.
+`Switch`, `Avatar`, `GlassPanel` and layout helpers. The same brand-reference
+patterns ship here as web: `Gradient` / `GradientCard`, `BigNumber`,
+`Checklist`, `IconTray`, `PromoCard`, `AssetRow`, `AgentCard`, `ProgressCard`
+(gradient-ring `Avatar` included).
 
 > **Note on glass blur:** React Native has no CSS `backdrop-filter`. The
 > `GlassPanel` renders the translucent frosted surface by default; pass a
@@ -187,7 +199,11 @@ Staged development is documented in the checkpoint reports:
 [`CHECKPOINT-1.md`](./CHECKPOINT-1.md) ·
 [`CHECKPOINT-2.md`](./CHECKPOINT-2.md) ·
 [`CHECKPOINT-3.md`](./CHECKPOINT-3.md) ·
-[`CHECKPOINT-4.md`](./CHECKPOINT-4.md)
+[`CHECKPOINT-4.md`](./CHECKPOINT-4.md) ·
+[`CHECKPOINT-5.md`](./CHECKPOINT-5.md) ·
+[`CHECKPOINT-6.md`](./CHECKPOINT-6.md) ·
+[`CHECKPOINT-7.md`](./CHECKPOINT-7.md) ·
+[`CHECKPOINT-8.md`](./CHECKPOINT-8.md)
 
 ## License
 

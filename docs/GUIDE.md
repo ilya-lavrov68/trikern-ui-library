@@ -525,3 +525,35 @@ token system:
 The look is unified across mobile and desktop: the same colours, radii,
 spacing and motion. RN has no CSS `backdrop-filter`, so `GlassPanel` renders a
 translucent surface, with real blur available via `expo-blur`.
+
+---
+
+# Supplement: brand-reference patterns (Stage 7)
+
+The reference mockups define the visual base of the brand. Every pattern below is
+available in **both** `@trikern/react` (web) and `@trikern/react-native` (mobile):
+
+- **`Gradient` / `GradientCard`** — soft brand gradients from the `gradients`
+  token set (`warm`, `pastel`, `teal`, `brand`, `sunset`, `indigo`). RN ships a
+  dependency-free `LinearGradient` helper (interpolated colour bands), so no
+  `expo-linear-gradient` is required.
+- **`BigNumber`** — oversized bold metrics (wallet balances, KPIs).
+- **`Checklist` / `ChecklistItem`** — onboarding checklists with circular
+  done / active-progress / idle markers.
+- **`IconTray` / `IconTrayItem`** — connection trays on a pastel gradient with
+  circular app-icon buttons.
+- **`PromoCard`** — media + text + action promotional cards.
+- **`AssetRow`** — stock / asset rows with amount and change badge.
+- **`AgentCard` / `AgentThinking`** — AI planning cards with a gradient header
+  and a "Thinking…" state.
+- **`ProgressCard`** — onboarding progress with a large percentage + track.
+- **`Avatar`** — gained `ring` + `gradientRing` for the gradient-ring avatar.
+
+Cross-cutting rules: matte-glass surfaces are mandatory (blur + noise + 1px
+border), gradients are used sparingly on highlight surfaces, shapes are
+medium-to-large rounded (not extreme pills), metrics are large and bold, and
+both dark and light themes are supported via the shared tokens / `useColors()`.
+
+On RN, which has no SVG by default, `Checklist` markers and the `ProgressCard`
+track use View-based approximations; layer `react-native-svg` for a circular
+progress ring if needed.

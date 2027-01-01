@@ -2,6 +2,8 @@ import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../utils/cn'
 import { Skeleton } from './Skeleton'
+import { gradientCss } from './Gradient'
+import { type GradientName } from '@trikern/tokens'
 
 /**
  * Avatar — user or entity image with graceful initials fallback.
@@ -26,10 +28,15 @@ const avatarVariants = cva(
         circle: 'rounded-full',
         'rounded-square': 'rounded-[var(--radius-lg)]',
       },
+      ring: {
+        true: 'ring-2 ring-[color:var(--tk-border-strong)]',
+        false: '',
+      },
     },
     defaultVariants: {
       size: 'md',
       shape: 'circle',
+      ring: false,
     },
   },
 )
@@ -51,6 +58,10 @@ export interface AvatarProps
   /** Name used for initials and the accessible label. */
   name?: string
   loading?: boolean
+  /** Draw a subtle border ring around the avatar. */
+  ring?: boolean
+  /** Draw a colourful gradient ring around the avatar (brand reference). */
+  gradientRing?: GradientName
 }
 
 function initials(name: string): string {
@@ -62,12 +73,12 @@ function initials(name: string): string {
 }
 
 export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
-  ({ className, size, shape, src, alt, name, loading, children, ...props }, ref) => {
+  ({ className, size, shape, src, alt, name, loading, ring, gradientRing, children, ...props }, ref) => {
     const showImage = !!src && !loading
-    return (
+    const inner = (
       <span
         ref={ref}
-        className={cn(avatarVariants({ size, shape }), className)}
+        className={cn(avatarVariants({ size, shape, ring }), className)}
         {...props}
       >
         {loading ? (
@@ -83,6 +94,17 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
         )}
       </span>
     )
+    if (gradientRing) {
+      return (
+        <span
+          className="inline-flex rounded-full p-[2px]"
+          style={{ backgroundImage: gradientCss(gradientRing, 'to-top-right') }}
+        >
+          {inner}
+        </span>
+      )
+    }
+    return inner
   },
 )
 Avatar.displayName = 'Avatar'
