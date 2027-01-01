@@ -43,30 +43,37 @@ export interface SwitchProps
 }
 
 export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
-  ({ className, checked, onCheckedChange, size, label, ...props }, ref) => (
-    <span className="inline-flex items-center gap-2.5">
-      <button
-        ref={ref}
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        data-state={checked ? 'checked' : 'unchecked'}
-        className={cn(switchVariants({ size }), className)}
-        onClick={() => onCheckedChange(!checked)}
-        {...props}
-      >
-        <span
-          className={cn(
-            'ml-0.5 inline-flex items-center justify-center rounded-full bg-white shadow-sm transition-transform duration-[var(--duration-base)] ease-[var(--ease-spring)]',
-            thumbConfig[size ?? 'md'],
-          )}
-        />
-      </button>
-      {label && (
-        <span className="text-sm text-[color:var(--tk-text-secondary)]">{label}</span>
-      )}
-    </span>
-  ),
+  ({ className, checked, onCheckedChange, size, label, id, ...props }, ref) => {
+    const labelId = React.useId()
+    return (
+      <span className="inline-flex items-center gap-2.5">
+        <button
+          ref={ref}
+          type="button"
+          role="switch"
+          id={id}
+          aria-checked={checked}
+          aria-labelledby={label ? labelId : undefined}
+          data-state={checked ? 'checked' : 'unchecked'}
+          className={cn(switchVariants({ size }), className)}
+          onClick={() => onCheckedChange(!checked)}
+          {...props}
+        >
+          <span
+            className={cn(
+              'ml-0.5 inline-flex items-center justify-center rounded-full bg-white shadow-sm transition-transform duration-[var(--duration-base)] ease-[var(--ease-spring)]',
+              thumbConfig[size ?? 'md'],
+            )}
+          />
+        </button>
+        {label && (
+          <span id={labelId} className="text-sm text-[color:var(--tk-text-secondary)]">
+            {label}
+          </span>
+        )}
+      </span>
+    )
+  },
 )
 Switch.displayName = 'Switch'
 
