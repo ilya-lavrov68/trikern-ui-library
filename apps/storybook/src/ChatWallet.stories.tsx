@@ -9,7 +9,7 @@ import {
   WalletActions,
   TransactionRow,
   type ChatMessageData,
-} from '@trikern/ui'
+} from '@trikern/react'
 
 const meta: Meta = {
   title: 'Organisms/Chat & Wallet',

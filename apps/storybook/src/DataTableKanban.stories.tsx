@@ -8,7 +8,7 @@ import {
   KanbanCard,
   Badge,
   Avatar,
-} from '@trikern/ui'
+} from '@trikern/react'
 
 const meta: Meta = {
   title: 'Organisms/Data Table & Kanban',

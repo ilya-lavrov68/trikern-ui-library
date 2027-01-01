@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
-import { Button, ButtonLink, IconButton } from '@trikern/ui'
+import { Button, ButtonLink, IconButton } from '@trikern/react'
 import { SettingsIcon } from '@solar-icons/react/linear'
 
 describe('Button', () => {

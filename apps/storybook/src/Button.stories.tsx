@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button, ButtonLink, IconButton, IconButtonLink } from '@trikern/ui'
+import { Button, ButtonLink, IconButton, IconButtonLink } from '@trikern/react'
 import {
   MagnifierIcon,
   ArrowRightIcon,

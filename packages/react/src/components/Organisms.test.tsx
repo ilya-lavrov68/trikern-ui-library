@@ -22,7 +22,7 @@ import {
   CTA,
   Container,
   Stack,
-} from '@trikern/ui'
+} from '@trikern/react'
 import { Button } from './Button'
 
 describe('Container & Stack', () => {

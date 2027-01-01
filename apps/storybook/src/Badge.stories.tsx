@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Badge, StatusIndicator } from '@trikern/ui'
+import { Badge, StatusIndicator } from '@trikern/react'
 
 const meta: Meta = {
   title: 'Primitives/Badge',

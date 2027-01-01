@@ -12,7 +12,7 @@ import {
   InputGroup,
   EmptyState,
   CommandPalette,
-} from '@trikern/ui'
+} from '@trikern/react'
 
 describe('Card', () => {
   it('renders with the elevated variant by default', () => {

@@ -12,7 +12,7 @@
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.2",
     "@fontsource-variable/sora": "^6.0.2",
-    "@trikern/ui": "*",
+    "@trikern/react": "*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

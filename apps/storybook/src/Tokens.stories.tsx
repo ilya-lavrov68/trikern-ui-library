@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { blueScale, neutralScale, successScale, warningScale, dangerScale } from '@trikern/ui'
+import { blueScale, neutralScale, successScale, warningScale, dangerScale } from '@trikern/react'
 
 const meta: Meta = {
   title: 'Foundations/Tokens',

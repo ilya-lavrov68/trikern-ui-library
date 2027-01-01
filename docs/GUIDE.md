@@ -37,7 +37,7 @@ Trikern UI — это библиотека компонентов для **React
 **Установите пакет и стили:**
 
 ```bash
-npm install @trikern/ui
+npm install @trikern/react
 ```
 
 Radix — это «головные» примитивы, которые используются только где это
@@ -54,7 +54,7 @@ npm install @radix-ui/react-dialog @radix-ui/react-menu @radix-ui/react-select \
 *не* пакуется в JS — вы контролируете, как его отдавать:
 
 ```tsx
-import '@trikern/ui/styles'
+import '@trikern/react/styles'
 ```
 
 ## Первый экран
@@ -63,8 +63,8 @@ import '@trikern/ui/styles'
 токены доступными. Окружайте ваше приложение один раз:
 
 ```tsx
-import '@trikern/ui/styles'
-import { ThemeProvider, GlassPanel, Button } from '@trikern/ui'
+import '@trikern/react/styles'
+import { ThemeProvider, GlassPanel, Button } from '@trikern/react'
 
 export function App() {
   return (
@@ -86,7 +86,7 @@ Trikern умеет **светлую и тёмную темы**. Переключ
 `useTheme` хук или атрибуты `data-theme` на контейнере:
 
 ```tsx
-import { useTheme, ThemeProvider } from '@trikern/ui'
+import { useTheme, ThemeProvider } from '@trikern/react'
 
 function Toggle() {
   const { theme, toggle } = useTheme()
@@ -161,7 +161,7 @@ function Toggle() {
 ```tsx
 import {
   PageHeader, Button, DataTable, ToastProvider, Toaster, useToast,
-} from '@trikern/ui'
+} from '@trikern/react'
 
 function ProjectsPage() {
   const toast = useToast()
@@ -205,7 +205,7 @@ UI — Linear, для акцентов и особых меню — Duotone. П�
 
 ```tsx
 import { HomeIcon } from '@solar-icons/react/linear'
-import { SidebarNavItem } from '@trikern/ui'
+import { SidebarNavItem } from '@trikern/react'
 
 <SidebarNavItem icon={<HomeIcon className="h-4 w-4" />}>Главная</SidebarNavItem>
 ```
@@ -235,7 +235,7 @@ Radix-примитивы **не пакуются** в дистрибутив —
 
 | Команда | Зачем |
 |---|---|
-| `npm run build` | Собрать `@trikern/ui` (ESM + CJS + типы) |
+| `npm run build` | Собрать `@trikern/react` (ESM + CJS + типы) |
 | `npm run dev` | Запустить Storybook на http://localhost:6006 |
 | `npm run typecheck` | Проверить типы во всех workspaces |
 | `npm run test` | Запустить unit-тесты |
@@ -279,7 +279,7 @@ of Trikern's own token system.
 **Install the package and the styles:**
 
 ```bash
-npm install @trikern/ui
+npm install @trikern/react
 ```
 
 Radix provides the "headless" primitives, used only where it is truly needed
@@ -296,7 +296,7 @@ npm install @radix-ui/react-dialog @radix-ui/react-menu @radix-ui/react-select \
 into the JS — you control how it is delivered:
 
 ```tsx
-import '@trikern/ui/styles'
+import '@trikern/react/styles'
 ```
 
 ## Your first screen
@@ -305,8 +305,8 @@ Everything starts with `ThemeProvider`, which sets the theme (light/dark) and
 makes the tokens available. Wrap your app once:
 
 ```tsx
-import '@trikern/ui/styles'
-import { ThemeProvider, GlassPanel, Button } from '@trikern/ui'
+import '@trikern/react/styles'
+import { ThemeProvider, GlassPanel, Button } from '@trikern/react'
 
 export function App() {
   return (
@@ -328,7 +328,7 @@ Trikern supports **light and dark themes**. Switching happens through the
 `useTheme` hook or `data-theme` attributes on a container:
 
 ```tsx
-import { useTheme } from '@trikern/ui'
+import { useTheme } from '@trikern/react'
 
 function Toggle() {
   const { theme, toggle } = useTheme()
@@ -403,7 +403,7 @@ notification. Let's compose it from ready-made blocks:
 ```tsx
 import {
   PageHeader, Button, DataTable, ToastProvider, Toaster, useToast,
-} from '@trikern/ui'
+} from '@trikern/react'
 
 function ProjectsPage() {
   const toast = useToast()
@@ -446,7 +446,7 @@ to a component via the `icon` prop:
 
 ```tsx
 import { HomeIcon } from '@solar-icons/react/linear'
-import { SidebarNavItem } from '@trikern/ui'
+import { SidebarNavItem } from '@trikern/react'
 
 <SidebarNavItem icon={<HomeIcon className="h-4 w-4" />}>Home</SidebarNavItem>
 ```
@@ -476,7 +476,7 @@ you only pay for what you actually use.
 
 | Command | What it does |
 |---|---|
-| `npm run build` | Build `@trikern/ui` (ESM + CJS + types) |
+| `npm run build` | Build `@trikern/react` (ESM + CJS + types) |
 | `npm run dev` | Start Storybook at http://localhost:6006 |
 | `npm run typecheck` | Type-check all workspaces |
 | `npm run test` | Run unit tests |
@@ -488,3 +488,40 @@ Trikern UI is a complete set of ~45 components that gives you a single,
 coherent style: flat matte glass, generous interfaces, light and dark themes,
 accessibility, and a small bundle. You spend less time styling and more time on
 your product's logic.
+
+---
+
+# Дополнение: моно-репозиторий и React Native
+
+Библиотека lives в моно-репозитории с двумя пакетами и общей системой токенов:
+
+- **`@trikern/tokens`** — общие токены дизайна (единый источник истины).
+- **`@trikern/react`** — веб-компоненты (React 19 + Tailwind CSS v4). Всё,
+  что описано выше в этом руководстве.
+- **`@trikern/react-native`** — мобильные компоненты (React Native), sharing
+  те же токены. Мобильные паттерны — `BottomNav`, `SafeArea`, `Sheet`
+  (нижний抽屉), atoms — `Button`, `Card`, `Input`, `Badge`, `Switch`,
+  `Avatar`, `GlassPanel`.
+
+Визуал на мобильном и десктопе единый: одинаковые цвета, радиусы, спейсинги,
+моушен. В RN нет CSS `backdrop-filter`, поэтому `GlassPanel` рендерит
+полупрозрачную поверхность, а реальное blur подключается через `expo-blur`.
+
+---
+
+# Supplement: monorepo & React Native
+
+The library lives in a monorepo with two platform packages and one shared
+token system:
+
+- **`@trikern/tokens`** — shared design tokens (single source of truth).
+- **`@trikern/react`** — web components (React 19 + Tailwind CSS v4).
+  Everything described above in this guide.
+- **`@trikern/react-native`** — mobile components (React Native), sharing the
+  same tokens. Mobile patterns — `BottomNav`, `SafeArea`, `Sheet` (bottom
+  drawer) — plus the atoms: `Button`, `Card`, `Input`, `Badge`, `Switch`,
+  `Avatar`, `GlassPanel`.
+
+The look is unified across mobile and desktop: the same colours, radii,
+spacing and motion. RN has no CSS `backdrop-filter`, so `GlassPanel` renders a
+translucent surface, with real blur available via `expo-blur`.

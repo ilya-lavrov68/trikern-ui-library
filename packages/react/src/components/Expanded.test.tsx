@@ -20,7 +20,7 @@ import {
   DatePicker,
   useMediaQuery,
   useDebouncedValue,
-} from '@trikern/ui'
+} from '@trikern/react'
 import { Button } from './Button'
 
 describe('Combobox', () => {

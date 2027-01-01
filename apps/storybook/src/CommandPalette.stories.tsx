@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button, CommandPalette, type Command } from '@trikern/ui'
+import { Button, CommandPalette, type Command } from '@trikern/react'
 
 const meta: Meta = {
   title: 'Molecules/CommandPalette',

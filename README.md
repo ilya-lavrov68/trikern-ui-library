@@ -17,15 +17,15 @@ blur + grain reads as matte/frosted. A 50/50 balance between soft modern
 > Russian and English.
 
 ```bash
-npm install @trikern/ui
+npm install @trikern/react
 # Radix primitives are peer dependencies — install once per app:
 npm install @radix-ui/react-dialog @radix-ui/react-menu @radix-ui/react-select \
   @radix-ui/react-tabs @radix-ui/react-accordion @radix-ui/react-toast
 ```
 
 ```tsx
-import '@trikern/ui/styles'
-import { ThemeProvider, Button, GlassPanel } from '@trikern/ui'
+import '@trikern/react/styles'
+import { ThemeProvider, Button, GlassPanel } from '@trikern/react'
 
 export function App() {
   return (
@@ -39,7 +39,7 @@ export function App() {
 ```
 
 The stylesheet is **not** bundled into the JS — import it once and you control
-delivery. `@trikern/ui/styles` points at the Tailwind v4 stylesheet.
+delivery. `@trikern/react/styles` points at the Tailwind v4 stylesheet.
 
 ## Components
 
@@ -85,7 +85,7 @@ Control it with `--tk-glass-noise-opacity` and the `--blur-glass` scale.
 
 ## Tokens
 
-Exposed as `@trikern/ui/tokens`:
+Exposed as `@trikern/react/tokens`:
 
 - **Brand:** blue `#1A58FB`, ink `#1D1B20`, white `#FFFFFF`
 - **Status:** success `#12A66B`, warning `#E0A11B`, danger `#E5484D`,
@@ -116,17 +116,66 @@ The full ESM build is ~29 KB gzipped — per-component imports are far smaller.
 
 ## Repository layout
 
+A monorepo with two platform packages sharing one design system:
+
 ```
-packages/ui/        the @trikern/ui package (tokens, components, hooks, styles)
-apps/storybook/     Storybook 11 playground + docs
-scripts/            token generators
+packages/tokens/       @trikern/tokens — shared design tokens (single source of truth)
+packages/react/        @trikern/react — web components (React 19 + Tailwind CSS v4)
+packages/react-native/ @trikern/react-native — mobile components (React Native)
+apps/storybook/        Storybook 11 playground + docs (for the web package)
+scripts/               token generators
 ```
+
+The web (`@trikern/react`) and mobile (`@trikern/react-native`) packages share
+the **same design language** via `@trikern/tokens`: identical brand/status
+colours, radii, spacing, motion and typography — so a screen looks coherent
+across desktop and mobile.
+
+## React Native
+
+`@trikern/react-native` brings the same matte-glass design system to mobile,
+built on React Native primitives and sharing `@trikern/tokens`.
+
+```bash
+npm install @trikern/react-native
+```
+
+```tsx
+import { ThemeProvider, GlassPanel, Button, BottomNav, BottomNavItem } from '@trikern/react-native'
+
+export function App() {
+  return (
+    <ThemeProvider>
+      <GlassPanel>
+        <Button>Continue</Button>
+      </GlassPanel>
+      <BottomNav>
+        <BottomNavItem label="Home" active icon={<HomeIcon />} />
+        <BottomNavItem label="Profile" icon={<UserIcon />} />
+      </BottomNav>
+    </ThemeProvider>
+  )
+}
+```
+
+**Mobile-first components** align with device-mockup references: `BottomNav`
+(bottom tab bar), `SafeArea` (notch / home-indicator insets), `Sheet`
+(bottom drawer), plus the core atoms — `Button`, `Card`, `Input`, `Badge`,
+`Switch`, `Avatar`, `GlassPanel` and layout helpers.
+
+> **Note on glass blur:** React Native has no CSS `backdrop-filter`. The
+> `GlassPanel` renders the translucent frosted surface by default; pass a
+> `blur` prop (a `BlurView` from `expo-blur`) to composite real background
+> blur when a native blur module is available.
+
+Both packages share the same tokens, so colours, radii and motion stay
+consistent across web and mobile.
 
 ## Commands
 
 | Command | What |
 |---|---|
-| `npm run build` | Build `@trikern/ui` (ESM + CJS + types) |
+| `npm run build` | Build `@trikern/react` (ESM + CJS + types) |
 | `npm run dev` | Start Storybook on http://localhost:6006 |
 | `npm run typecheck` | Type-check all workspaces |
 | `npm run test` | Run unit tests |

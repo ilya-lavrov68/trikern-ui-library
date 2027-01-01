@@ -8,7 +8,7 @@ import {
   ToastProvider,
   Toaster,
   useToast,
-} from '@trikern/ui'
+} from '@trikern/react'
 import { MagnifierIcon, DownloadIcon } from '@solar-icons/react/linear'
 
 const meta: Meta = {

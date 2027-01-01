@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { GlassPanel } from '@trikern/ui'
+import { GlassPanel } from '@trikern/react'
 
 const meta: Meta<typeof GlassPanel> = {
   title: 'Surfaces/GlassPanel',

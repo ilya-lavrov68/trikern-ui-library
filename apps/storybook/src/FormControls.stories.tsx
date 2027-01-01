@@ -11,7 +11,7 @@ import {
   Radio,
   RadioGroup,
   Slider,
-} from '@trikern/ui'
+} from '@trikern/react'
 import { MagnifierIcon, CloseIcon } from '@solar-icons/react/linear'
 
 const meta: Meta = {

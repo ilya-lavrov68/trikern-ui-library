@@ -13,7 +13,7 @@ import {
   CircularProgress,
   Separator,
   Skeleton,
-} from '@trikern/ui'
+} from '@trikern/react'
 
 describe('Switch', () => {
   it('reflects checked state via aria-checked', () => {

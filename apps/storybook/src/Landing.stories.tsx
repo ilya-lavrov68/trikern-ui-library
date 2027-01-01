@@ -8,7 +8,7 @@ import {
   IntegrationCard,
   IntegrationGrid,
   Button,
-} from '@trikern/ui'
+} from '@trikern/react'
 import {
   SparklesIcon,
   BoltIcon,

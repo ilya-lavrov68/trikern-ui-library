@@ -15,7 +15,7 @@ import {
   SheetTitle,
   SheetDescription,
   Button,
-} from '@trikern/ui'
+} from '@trikern/react'
 
 const meta: Meta = {
   title: 'Organisms/Dialog & Sheet',

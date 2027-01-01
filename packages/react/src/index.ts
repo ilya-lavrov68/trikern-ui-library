@@ -1,12 +1,12 @@
 /**
- * @trikern/ui — flat matte-glass component library.
+ * @trikern/react — flat matte-glass component library.
  *
  * Import the stylesheet once in your app (it is intentionally NOT bundled
  * into the JS so you control how it is delivered):
- *   import '@trikern/ui/styles'
+ *   import '@trikern/react/styles'
  *
  * Then use components:
- *   import { Button, GlassPanel, ThemeProvider } from '@trikern/ui'
+ *   import { Button, GlassPanel, ThemeProvider } from '@trikern/react'
  */
 
 /* utils */

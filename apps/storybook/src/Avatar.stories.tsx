@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Avatar, AvatarGroup } from '@trikern/ui'
+import { Avatar, AvatarGroup } from '@trikern/react'
 
 const meta: Meta = {
   title: 'Primitives/Avatar',

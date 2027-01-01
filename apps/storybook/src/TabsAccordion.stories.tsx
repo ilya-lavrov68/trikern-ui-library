@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Tabs, TabsList, TabsTrigger, TabsContent, Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionContent } from '@trikern/ui'
+import { Tabs, TabsList, TabsTrigger, TabsContent, Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionContent } from '@trikern/react'
 
 const meta: Meta = {
   title: 'Molecules/Tabs & Accordion',

@@ -2,18 +2,20 @@
   "name": "trikern-ui-library",
   "version": "0.1.0",
   "private": true,
-  "description": "Trikern UI — flat matte-glass component library (React 19 + TypeScript + Tailwind CSS v4)",
+  "description": "Trikern UI — flat matte-glass component library (React 19 + TypeScript + Tailwind CSS v4) with web (@trikern/react) and React Native (@trikern/react-native) packages",
   "license": "MIT",
   "packageManager": "npm@10.9.8",
   "workspaces": [
-    "packages/ui",
+    "packages/react",
+    "packages/react-native",
+    "packages/tokens",
     "apps/storybook"
   ],
   "scripts": {
-    "build": "npm run build --workspace=@trikern/ui",
+    "build": "npm run build --workspace=@trikern/react",
     "dev": "npm run dev --workspace=@trikern/storybook",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm run test --workspace=@trikern/ui",
+    "test": "npm run test --workspace=@trikern/react",
     "tokens": "node scripts/generate-tokens.mjs",
     "lint": "eslint .",
     "format": "prettier --write ."

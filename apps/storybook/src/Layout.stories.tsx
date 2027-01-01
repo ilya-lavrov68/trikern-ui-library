@@ -22,7 +22,7 @@ import {
   Footer,
   Button,
   Avatar,
-} from '@trikern/ui'
+} from '@trikern/react'
 import {
   HomeIcon,
   ChartIcon,

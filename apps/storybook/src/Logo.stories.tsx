@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Logo, LogoMark } from '@trikern/ui'
+import { Logo, LogoMark } from '@trikern/react'
 
 const meta: Meta<typeof Logo> = {
   title: 'Brand/Logo',

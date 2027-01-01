@@ -12,7 +12,7 @@ import {
   SelectLabel,
   SelectGroup,
   SelectSeparator,
-} from '@trikern/ui'
+} from '@trikern/react'
 import { SettingsIcon, DownloadIcon, ShareIcon, TrashBin2Icon } from '@solar-icons/react/linear'
 
 const meta: Meta = {

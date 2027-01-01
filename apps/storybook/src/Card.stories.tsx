@@ -8,7 +8,7 @@ import {
   CardFooter,
   Button,
   Badge,
-} from '@trikern/ui'
+} from '@trikern/react'
 
 const meta: Meta = {
   title: 'Molecules/Card',

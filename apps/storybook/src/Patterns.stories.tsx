@@ -10,7 +10,7 @@ import {
   Stat,
   Breadcrumb,
   Pagination,
-} from '@trikern/ui'
+} from '@trikern/react'
 import { MagnifierIcon } from '@solar-icons/react/linear'
 
 const meta: Meta = {

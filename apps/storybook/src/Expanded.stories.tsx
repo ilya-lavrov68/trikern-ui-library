@@ -22,7 +22,7 @@ import {
   AlertDialogFooter,
   DatePicker,
   Button,
-} from '@trikern/ui'
+} from '@trikern/react'
 import {
   HomeIcon,
   UserIcon,

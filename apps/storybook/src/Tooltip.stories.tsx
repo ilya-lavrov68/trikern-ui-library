@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button, Tooltip } from '@trikern/ui'
+import { Button, Tooltip } from '@trikern/react'
 
 const meta: Meta = {
   title: 'Primitives/Tooltip',

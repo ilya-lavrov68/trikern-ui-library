@@ -6,7 +6,7 @@ import {
   CircularProgress,
   Separator as SeparatorCmp,
   Kbd as KbdCmp,
-} from '@trikern/ui'
+} from '@trikern/react'
 
 const meta: Meta = {
   title: 'Primitives/Indicators',

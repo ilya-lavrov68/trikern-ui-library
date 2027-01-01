@@ -1,7 +1,7 @@
 import type { Preview } from '@storybook/react-vite'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/sora'
-import '@trikern/ui/styles'
+import '@trikern/react/styles'
 
 const preview: Preview = {
   parameters: {
