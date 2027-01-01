@@ -18,18 +18,19 @@ body {
 }
 
 /* ------------------------------------------------------------------ *
- * Site ambient backdrop — directional light, never animated blobs.   *
- * Glass only reads as glass when there is colourful tone behind it,   *
- * so the page canvas carries three static radial gradients positioned  *
- * as a light source (bright top-right, soft bottom-left, cool centre). *
+ * Site ambient backdrop — dark-first, vibrant gradient mesh.          *
+ * The references are dark screens with rich, saturated gradient light  *
+ * behind the glass (teal, violet, magenta, amber). Static radial      *
+ * gradients act as a directional light source — no animated blobs.    *
  * ------------------------------------------------------------------ */
 .site-backdrop {
   position: relative;
   background-color: var(--tk-surface-base);
   background-image:
-    radial-gradient(58rem 42rem at 88% -10%, rgb(26 88 251 / 0.14), transparent 58%),
-    radial-gradient(48rem 36rem at 8% 6%, rgb(124 92 255 / 0.13), transparent 55%),
-    radial-gradient(52rem 38rem at 50% 108%, rgb(14 165 165 / 0.10), transparent 60%);
+    radial-gradient(60rem 46rem at 82% -12%, rgb(24 87 251 / 0.28), transparent 55%),
+    radial-gradient(52rem 40rem at 10% 4%, rgb(54 25 182 / 0.26), transparent 55%),
+    radial-gradient(50rem 40rem at 55% 112%, rgb(9 92 115 / 0.24), transparent 60%),
+    radial-gradient(38rem 30rem at 96% 70%, rgb(102 57 90 / 0.20), transparent 55%);
 }
 
 /* A faint matte grain across the whole canvas — the "mandatory noise"
@@ -40,7 +41,7 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.04;
+  opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   background-size: 180px 180px;
   mix-blend-mode: overlay;
@@ -75,9 +76,9 @@ body {
 
 /* ------------------------------------------------------------------ *
  * Docs preview "stage" — the surface where components are demoed.      *
- * A real gradient gives the glass components behind-blur material,   *
+ * A vibrant gradient gives the glass components behind-blur material,  *
  * so backdrop-filter + noise are actually visible instead of looking  *
- * like plain rectangles.                                               *
+ * like plain rectangles.                                              *
  * ------------------------------------------------------------------ */
 .stage {
   position: relative;
@@ -87,9 +88,9 @@ body {
   background-color: var(--tk-surface-raised);
   padding: 2rem;
   background-image:
-    radial-gradient(36rem 22rem at 12% -12%, rgb(26 88 251 / 0.10), transparent 60%),
-    radial-gradient(32rem 20rem at 100% 0%, rgb(124 92 255 / 0.12), transparent 55%),
-    radial-gradient(30rem 18rem at 50% 120%, rgb(14 165 165 / 0.10), transparent 60%);
+    radial-gradient(34rem 22rem at 12% -12%, rgb(24 87 251 / 0.22), transparent 60%),
+    radial-gradient(32rem 20rem at 100% 0%, rgb(54 25 182 / 0.24), transparent 55%),
+    radial-gradient(30rem 18rem at 50% 120%, rgb(9 92 115 / 0.20), transparent 60%);
 }
 
 /* A directional sheen across the stage so glass catches light. */
@@ -98,7 +99,7 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(115deg, rgb(255 255 255 / 0.06), transparent 45%);
+  background: linear-gradient(115deg, rgb(255 255 255 / 0.05), transparent 45%);
 }
 
 .stage > * {
