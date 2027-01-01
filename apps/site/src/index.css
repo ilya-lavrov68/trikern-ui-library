@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @import "@trikern/react/styles";
 
+/* The library is a workspace package resolved through node_modules, which
+   Tailwind v4's auto-detection excludes. Scan the library sources explicitly
+   so component classes (Button, Card, ... ) actually compile into the CSS. */
+@source "../../../packages/react/src/**/*.{ts,tsx}";
+@source "../../../packages/tokens/src/**/*.ts";
+
 /* Fonts (Inter body, Sora display) — the trikern.css --font-* vars point at these */
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/sora";
