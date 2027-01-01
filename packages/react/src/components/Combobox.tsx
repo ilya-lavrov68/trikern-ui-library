@@ -102,6 +102,7 @@ export function Combobox({
             setActiveIndex(-1)
           }}
           onFocus={() => setIsOpen(true)}
+          onClick={() => setIsOpen(true)}
           onKeyDown={onKeyDown}
         />
       </PopoverPrimitive.Anchor>
