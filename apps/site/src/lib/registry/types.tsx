@@ -22,16 +22,14 @@ export interface Category {
   entries: ComponentEntry[]
 }
 
-/** Shared preview surface for a component example. */
+/** Shared preview surface for a component example.
+ *
+ * A real gradient stage gives glass components behind-blur material, so
+ * backdrop-filter + noise are visible instead of reading as flat boxes.
+ */
 export function Preview({ children }: { children: ReactNode }) {
   return (
-    <div
-      className="relative overflow-hidden rounded-[var(--tk-card-radius)] border border-[color:var(--tk-card-border)] bg-[color:var(--tk-surface-raised)] p-8 sm:p-10"
-      style={{
-        backgroundImage:
-          'radial-gradient(40rem 24rem at 10% -10%, rgb(26 88 251 / 0.06), transparent 60%), radial-gradient(36rem 22rem at 100% 0%, rgb(124 92 255 / 0.06), transparent 55%)',
-      }}
-    >
+    <div className="stage">
       <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-4">
         {children}
       </div>

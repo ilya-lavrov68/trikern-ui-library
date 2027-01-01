@@ -1,6 +1,7 @@
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { Container, Badge, ButtonLink } from '@trikern/react'
 import { findEntry, categoryById } from '../lib/registry'
+import { Preview } from '../lib/registry/types'
 import { ArrowLeftIcon } from '@solar-icons/react/linear'
 
 export function ComponentDoc() {
@@ -36,17 +37,15 @@ export function ComponentDoc() {
 
       {/* Live example */}
       <section className="mb-10">
-        <div className="mb-3 text-xs font-semibold uppercase tracking-wider text-[color:var(--tk-text-tertiary)]">
-          Preview
-        </div>
-        <entry.Example />
+        <div className="mb-3 text-eyebrow">Preview</div>
+        <Preview>
+          <entry.Example />
+        </Preview>
       </section>
 
       {/* Usage */}
       <section className="mb-12">
-        <div className="mb-3 text-xs font-semibold uppercase tracking-wider text-[color:var(--tk-text-tertiary)]">
-          Usage
-        </div>
+        <div className="mb-3 text-eyebrow">Usage</div>
         <pre className="site-code">{entry.usage}</pre>
       </section>
 

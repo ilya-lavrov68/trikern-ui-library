@@ -10,6 +10,8 @@ import {
   Badge,
   ButtonGroup,
   Logo,
+  Gradient,
+  BigNumber,
 } from '@trikern/react'
 import {
   BoxIcon,
@@ -17,24 +19,25 @@ import {
   SunIcon,
   StarIcon,
   CropIcon,
+  CodeIcon,
+  ArrowRightIcon,
   ArrowLeftIcon,
 } from '@solar-icons/react/linear'
-import { Gradient, BigNumber } from '@trikern/react'
 
 const features = [
   {
     title: 'Matte glass',
-    description: 'Every surface combines backdrop blur with a subtle noise texture — never glossy, always frosted.',
+    description: 'Every surface pairs backdrop blur with a mandatory grain texture — frosted, never glossy.',
     icon: BoxIcon,
   },
   {
     title: 'Web + React Native',
-    description: 'One shared token system powers both the React and React Native packages, so the look is identical.',
+    description: 'One shared token system powers both packages, so the look is identical on every platform.',
     icon: LayersIcon,
   },
   {
     title: 'Light & dark',
-    description: 'A full light and dark theme pair, driven by the same semantic tokens.',
+    description: 'A full light and dark theme pair driven by the same semantic tokens.',
     icon: SunIcon,
   },
   {
@@ -49,8 +52,8 @@ const features = [
   },
   {
     title: 'Typed & tree-shakeable',
-    description: 'Written in TypeScript. Per-component imports keep your bundle small.',
-    icon: LayersIcon,
+    description: 'TypeScript throughout. Per-component imports keep your bundle small.',
+    icon: CodeIcon,
   },
 ]
 
@@ -94,36 +97,45 @@ export function Landing() {
             </ButtonGroup>
           </div>
         </div>
+
+        {/* Hero showcase — a glass surface over the ambient backdrop so the
+            blur + noise are actually visible, not a flat rectangle. */}
+        <div className="mt-14">
+          <GlassPanel
+            strength="strong"
+            radius="xl"
+            elevation="glass"
+            className="overflow-hidden p-0"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-3">
+              <Gradient name="pastel" className="flex flex-col justify-between p-8">
+                <span className="text-sm font-semibold text-white/90">Brand gradient</span>
+                <BigNumber value="98.2" suffix="%" label="Coverage" size="md" tone="onGradient" />
+              </Gradient>
+              <Gradient name="teal" className="flex flex-col justify-between p-8">
+                <span className="text-sm font-semibold text-white/90">Glass surface</span>
+                <div className="flex items-center gap-3 text-white/90">
+                  <Badge variant="soft">Soft</Badge>
+                  <Badge variant="glass">Glass</Badge>
+                </div>
+              </Gradient>
+              <Gradient name="warm" className="flex flex-col justify-between p-8">
+                <span className="text-sm font-semibold text-white/90">Metrics</span>
+                <BigNumber value="12.4k" label="Components" size="md" tone="onGradient" />
+              </Gradient>
+            </div>
+          </GlassPanel>
+        </div>
       </Container>
 
-      {/* Live showcase */}
-      <Container size="lg" className="mt-16">
-        <GlassPanel className="overflow-hidden p-0">
-          <div className="grid grid-cols-1 md:grid-cols-3">
-            <Gradient name="pastel" className="flex flex-col justify-between p-8">
-              <span className="text-sm font-semibold text-white/90">Brand gradient</span>
-              <BigNumber value="98.2" suffix="%" label="Coverage" size="md" tone="onGradient" />
-            </Gradient>
-            <Gradient name="teal" className="flex flex-col justify-between p-8">
-              <span className="text-sm font-semibold text-white/90">Glass surface</span>
-              <div className="flex items-center gap-3 text-white/90">
-                <Badge variant="soft">Soft</Badge>
-                <Badge variant="glass">Glass</Badge>
-              </div>
-            </Gradient>
-            <Gradient name="warm" className="flex flex-col justify-between p-8">
-              <span className="text-sm font-semibold text-white/90">Metrics</span>
-              <BigNumber value="12.4k" label="Components" size="md" tone="onGradient" />
-            </Gradient>
-          </div>
-        </GlassPanel>
-      </Container>
-
-      {/* What it is */}
+      {/* What this is */}
       <Container size="lg" className="mt-20">
         <div className="max-w-2xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">What this is</h2>
-          <p className="mt-3 text-[color:var(--tk-text-secondary)]">
+          <div className="text-eyebrow mb-3">The system</div>
+          <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            What this is
+          </h2>
+          <p className="mt-4 text-[color:var(--tk-text-secondary)]">
             Trikern UI is a component library, not a framework. It gives you a set of ready-made,
             accessible building blocks — buttons, cards, overlays, wallets, AI chat — that share one
             design system. Install the package, import the stylesheet, and compose your screens from
@@ -151,15 +163,18 @@ export function Landing() {
       {/* Packages */}
       <Container size="lg" className="mt-20">
         <div className="max-w-2xl">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Two packages, one system</h2>
-          <p className="mt-3 text-[color:var(--tk-text-secondary)]">
+          <div className="text-eyebrow mb-3">Two packages</div>
+          <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            One system, every platform
+          </h2>
+          <p className="mt-4 text-[color:var(--tk-text-secondary)]">
             The web package runs on React 19 and Tailwind CSS v4. The React Native package shares the
             same tokens, so colours, radii and motion stay consistent across platforms.
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <GlassPanel className="p-6">
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <GlassPanel strength="soft" radius="lg" elevation="md" className="p-6">
             <div className="flex items-center gap-2">
               <Logo variant="mark" tone="brand" />
               <h3 className="font-display text-lg font-semibold">@trikern/react</h3>
@@ -175,7 +190,7 @@ export function Landing() {
             </div>
           </GlassPanel>
 
-          <GlassPanel className="p-6">
+          <GlassPanel strength="soft" radius="lg" elevation="md" className="p-6">
             <div className="flex items-center gap-2">
               <Gradient name="brand" className="flex h-7 w-7 items-center justify-center rounded-lg">
                 <LayersIcon size={16} className="text-white" />
@@ -209,7 +224,7 @@ export function Landing() {
           description="Browse the components, copy a snippet and drop it into your app."
           primaryAction={
             <Link to="/docs" className={buttonVariants({ variant: 'primary', size: 'md' })}>
-              Open documentation
+              Open documentation <ArrowRightIcon size={16} />
             </Link>
           }
           secondaryAction={
@@ -235,4 +250,3 @@ export function Landing() {
     </div>
   )
 }
-
