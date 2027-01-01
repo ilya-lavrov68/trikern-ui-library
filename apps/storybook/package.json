@@ -1,0 +1,31 @@
+{
+  "name": "@trikern/storybook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev -p 6006 --host 0.0.0.0",
+    "build": "storybook build",
+    "preview": "storybook preview -p 6006 --host 0.0.0.0",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.2",
+    "@fontsource-variable/sora": "^6.0.2",
+    "@trikern/react": "*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.1.2",
+    "@storybook/addon-docs": "^11.1.2",
+    "@storybook/addon-vitest": "^11.1.2",
+    "@storybook/react-vite": "^11.1.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "storybook": "^11.1.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.7.3",
+    "vite": "^7.0.0"
+  }
+}

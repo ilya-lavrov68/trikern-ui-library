@@ -1,0 +1,9 @@
+node_modules
+dist
+build
+*.local
+.DS_Store
+coverage
+*.tsbuildinfo
+.storybook/storybook.lock
+apps/storybook/storybook-static
