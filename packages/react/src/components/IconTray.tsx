@@ -2,20 +2,21 @@ import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { gradients, type GradientName } from '@trikern/tokens'
 import { cn } from '../utils/cn'
-import { Gradient, type GradientDirection } from './Gradient'
 import { Tooltip } from './Tooltip'
 
 /**
- * IconTray — a connection/integration tray: a soft gradient rounded surface
+ * IconTray — a connection/integration tray: a monochrome translucent patch
  * holding a row of circular app-icon buttons. Matches the "Add connections"
- * brand reference (pastel gradient + circular icons + connect affordance).
+ * reference (translucent patch + circular icons + connect affordance). UI
+ * surfaces are matte-glass patches; gradients live in the separate
+ * `Gradient` component.
  */
 
 const trayVariant = cva(
   [
-    'relative overflow-hidden rounded-[var(--radius-2xl)]',
+    'relative overflow-hidden rounded-[var(--radius-2xl)] tk-glass',
     'p-[var(--tk-card-padding)] shadow-[var(--tk-shadow-md)]',
-    'text-[color:var(--tk-text-inverse)]',
+    'text-[color:var(--tk-text-primary)]',
   ],
   {
     variants: {
@@ -24,27 +25,23 @@ const trayVariant = cva(
         solid: '',
       },
     },
-    defaultVariants: { overlay: 'solid' },
+    defaultVariants: { overlay: 'glass' },
   },
 )
 
 export interface IconTrayProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof trayVariant> {
-  name?: GradientName
-  direction?: GradientDirection
   children?: React.ReactNode
 }
 
 export const IconTray = React.forwardRef<HTMLDivElement, IconTrayProps>(
-  ({ className, overlay, name = 'pastel', direction = 'to-top-right', children, ...props }, ref) => (
-    <Gradient
+  ({ className, overlay, children, ...props }, ref) => (
+    <div
       ref={ref}
-      name={name}
-      direction={direction}
       className={cn(trayVariant({ overlay }), className)}
       {...props}
     >
       {children}
-    </Gradient>
+    </div>
   ),
 )
 IconTray.displayName = 'IconTray'

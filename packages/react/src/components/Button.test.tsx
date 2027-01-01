@@ -40,6 +40,25 @@ describe('Button', () => {
     const { container } = render(<Button fullWidth>Save</Button>)
     expect(container.querySelector('button')).toHaveClass('w-full')
   })
+
+  it('does not jump on press — no translate transform on any variant', () => {
+    const variants = [
+      'primary', 'secondary', 'solid', 'ghost', 'soft',
+      'outline', 'destructive', 'outline-destructive', 'glass',
+    ] as const
+    const { container } = render(
+      <>
+        {variants.map((v) => (
+          <Button key={v} variant={v}>{v}</Button>
+        ))}
+      </>,
+    )
+    const buttons = container.querySelectorAll('button')
+    buttons.forEach((b) => {
+      // A press must not move the button: no translate / transform utility.
+      expect(b.className).not.toMatch(/translate|-translate|scale-/)
+    })
+  })
 })
 
 describe('ButtonLink', () => {
@@ -55,5 +74,20 @@ describe('IconButton', () => {
   it('renders an accessible label', () => {
     render(<IconButton icon={SettingsIcon} label="Settings" />)
     expect(screen.getByRole('button', { name: 'Settings' })).toBeInTheDocument()
+  })
+
+  it('does not jump on press — no translate transform on any variant', () => {
+    const variants = ['ghost', 'soft', 'outline', 'glass', 'destructive'] as const
+    const { container } = render(
+      <>
+        {variants.map((v) => (
+          <IconButton key={v} variant={v} icon={SettingsIcon} label={v} />
+        ))}
+      </>,
+    )
+    const buttons = container.querySelectorAll('button')
+    buttons.forEach((b) => {
+      expect(b.className).not.toMatch(/translate|-translate|scale-/)
+    })
   })
 })
