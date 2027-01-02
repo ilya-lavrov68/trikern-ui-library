@@ -34,8 +34,8 @@ export function Sheet({ visible, onClose, children, title }: SheetProps) {
   return (
     <Modal visible transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={styles.scrim} onPress={onClose}>
-        <View style={[styles.sheet, { backgroundColor: c.glassStrong, borderColor: c.border }]}>
-          <View style={[styles.handle, { backgroundColor: c.borderStrong }]} />
+        <View style={[styles.sheet, { backgroundColor: c.glassStrong }]}>
+          <View style={[styles.handle, { backgroundColor: c.surfaceContainerHigh }]} />
           {title ? (
             <View style={styles.header}>
               <Text style={[styles.title, { color: c.textPrimary }]}>{title}</Text>
@@ -57,7 +57,6 @@ const styles = StyleSheet.create({
   sheet: {
     borderTopLeftRadius: tokens.radii['3xl'],
     borderTopRightRadius: tokens.radii['3xl'],
-    borderWidth: 1,
     borderBottomWidth: 0,
     padding: tokens.spacing.lg,
     paddingBottom: 40,

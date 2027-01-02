@@ -25,17 +25,17 @@ export function ProgressCard({ value, title, description, style }: ProgressCardP
     <View
       style={[
         styles.base,
-        { backgroundColor: c.glass, borderColor: c.border, borderRadius: tokens.radii['2xl'] },
+        { backgroundColor: c.glass, borderRadius: tokens.radii['2xl'] },
         style,
       ]}
     >
       <View style={styles.head}>
-        <Text style={[styles.value, { color: c.primary }]}>{Math.round(pct)}%</Text>
+        <Text style={[styles.value, { color: c.textPrimary }]}>{Math.round(pct)}%</Text>
         {title && <Text style={[styles.title, { color: c.textPrimary }]}>{title}</Text>}
       </View>
       {description && <Text style={[styles.desc, { color: c.textSecondary }]}>{description}</Text>}
       <View style={[styles.track, { backgroundColor: c.surfaceSunken }]}>
-        <View style={[styles.fill, { width: `${pct}%`, backgroundColor: c.primary }]} />
+        <View style={[styles.fill, { width: `${pct}%`, backgroundColor: c.textPrimary }]} />
       </View>
     </View>
   )
@@ -44,7 +44,6 @@ export function ProgressCard({ value, title, description, style }: ProgressCardP
 const styles = StyleSheet.create({
   base: {
     padding: tokens.spacing.lg,
-    borderWidth: 1,
     gap: tokens.spacing.sm,
   },
   head: {

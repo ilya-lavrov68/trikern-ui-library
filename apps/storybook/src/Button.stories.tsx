@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button, ButtonLink, IconButton, IconButtonLink } from '@trikern/react'
 import {
-  MagnifierIcon,
-  ArrowRightIcon,
-  DownloadIcon,
-  SettingsIcon,
-  AddIcon,
-} from '@solar-icons/react/linear'
+  Search,
+  ArrowRight,
+  Download,
+  Settings,
+  Plus,
+} from '@keyline-icons/react/fill'
 
 const meta: Meta = {
   title: 'Primitives/Button',
@@ -39,7 +39,7 @@ export const ButtonSizes: Story = {
       <Button size="md">Medium</Button>
       <Button size="lg">Large</Button>
       <Button size="icon" aria-label="Settings">
-        <SettingsIcon />
+        <Settings />
       </Button>
     </div>
   ),
@@ -49,15 +49,15 @@ export const ButtonWithIcon: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
       <Button>
-        <ArrowRightIcon className="h-4 w-4" />
+        <ArrowRight className="h-4 w-4" />
         Continue
       </Button>
       <Button variant="soft">
-        <DownloadIcon className="h-4 w-4" />
+        <Download className="h-4 w-4" />
         Export
       </Button>
       <Button variant="outline">
-        <AddIcon className="h-4 w-4" />
+        <Plus className="h-4 w-4" />
         Add item
       </Button>
     </div>
@@ -104,11 +104,11 @@ export const ButtonAsLink: Story = {
 export const IconButtonVariants: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <IconButton icon={MagnifierIcon} label="Search" />
-      <IconButton icon={SettingsIcon} label="Settings" variant="soft" />
-      <IconButton icon={DownloadIcon} label="Download" variant="outline" />
-      <IconButton icon={AddIcon} label="Add" variant="glass" />
-      <IconButton icon={ArrowRightIcon} label="Remove" variant="destructive" />
+      <IconButton icon={Search} label="Search" />
+      <IconButton icon={Settings} label="Settings" variant="soft" />
+      <IconButton icon={Download} label="Download" variant="outline" />
+      <IconButton icon={Plus} label="Add" variant="glass" />
+      <IconButton icon={ArrowRight} label="Remove" variant="destructive" />
     </div>
   ),
 }
@@ -116,9 +116,9 @@ export const IconButtonVariants: Story = {
 export const IconButtonSizes: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <IconButton icon={SettingsIcon} label="Settings" size="sm" />
-      <IconButton icon={SettingsIcon} label="Settings" size="md" />
-      <IconButton icon={SettingsIcon} label="Settings" size="lg" />
+      <IconButton icon={Settings} label="Settings" size="sm" />
+      <IconButton icon={Settings} label="Settings" size="md" />
+      <IconButton icon={Settings} label="Settings" size="lg" />
     </div>
   ),
 }
@@ -126,8 +126,8 @@ export const IconButtonSizes: Story = {
 export const IconButtonAsLink: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <IconButtonLink icon={MagnifierIcon} label="Search" href="#search" />
-      <IconButtonLink icon={SettingsIcon} label="Settings" href="#settings" variant="soft" />
+      <IconButtonLink icon={Search} label="Search" href="#search" />
+      <IconButtonLink icon={Settings} label="Settings" href="#settings" variant="soft" />
     </div>
   ),
 }

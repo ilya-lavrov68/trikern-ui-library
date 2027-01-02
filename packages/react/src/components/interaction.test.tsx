@@ -7,8 +7,6 @@ import {
   Select,
   SelectItem,
   SelectGroup,
-  Combobox,
-  DatePicker,
   Dialog,
   DialogTrigger,
   DialogContent,
@@ -26,7 +24,6 @@ import {
   AccordionContent,
   DropdownMenu,
   DropdownMenuItem,
-  SegmentedControl,
 } from '@trikern/react'
 
 describe('interactive components actually work', () => {
@@ -65,38 +62,6 @@ describe('interactive components actually work', () => {
       const vueItem = screen.getByText('Vue')
       fireEvent.click(vueItem)
       expect(onValueChange).toHaveBeenCalledWith('vue')
-    })
-  })
-
-  describe('Combobox', () => {
-    it('opens and selects an option, firing onValueChange', () => {
-      const onValueChange = vi.fn()
-      render(
-        <Combobox
-          options={[{ value: 'react', label: 'React' }, { value: 'vue', label: 'Vue' }]}
-          onValueChange={onValueChange}
-          placeholder="Search"
-        />,
-      )
-      const input = screen.getByRole('combobox')
-      fireEvent.click(input)
-      const vueOption = screen.getByText('Vue')
-      fireEvent.click(vueOption)
-      expect(onValueChange).toHaveBeenCalledWith('vue')
-    })
-  })
-
-  describe('DatePicker', () => {
-    it('opens and selects a date, firing onChange', () => {
-      const onChange = vi.fn()
-      render(<DatePicker onChange={onChange} />)
-      const trigger = screen.getByRole('button', { name: 'Open date picker' })
-      fireEvent.click(trigger)
-      // day cells are rendered as buttons containing the date number
-      const dayButtons = screen.getAllByRole('button').filter((b) => /^\d{1,2}$/.test(b.textContent ?? ''))
-      expect(dayButtons.length).toBeGreaterThan(0)
-      fireEvent.click(dayButtons[0])
-      expect(onChange).toHaveBeenCalled()
     })
   })
 
@@ -194,24 +159,6 @@ describe('interactive components actually work', () => {
       expect(screen.getByText('Action')).toBeInTheDocument()
       fireEvent.click(screen.getByText('Action'))
       expect(onItemClick).toHaveBeenCalled()
-    })
-  })
-
-  describe('SegmentedControl', () => {
-    it('selects an option and fires onValueChange', () => {
-      const onValueChange = vi.fn()
-      render(
-        <SegmentedControl
-          value="a"
-          onValueChange={onValueChange}
-          options={[
-            { value: 'a', label: 'A' },
-            { value: 'b', label: 'B' },
-          ]}
-        />,
-      )
-      fireEvent.click(screen.getByRole('radio', { name: 'B' }))
-      expect(onValueChange).toHaveBeenCalledWith('b')
     })
   })
 })

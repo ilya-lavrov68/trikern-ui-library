@@ -1,10 +1,10 @@
 import { NavLink, Link } from 'react-router-dom'
 import { Logo, IconButton, Popover, PopoverTrigger, PopoverContent, PopoverClose, useTheme } from '@trikern/react'
-import { HamburgerMenuIcon, HomeIcon, BookIcon, SunIcon, MoonIcon } from '@solar-icons/react/linear'
+import { Menu, Home, Book, Sun, Moon } from '@keyline-icons/react/fill'
 
 const navItems = [
-  { to: '/', label: 'Home', icon: HomeIcon, end: true },
-  { to: '/docs', label: 'Docs', icon: BookIcon, end: false },
+  { to: '/', label: 'Home', icon: Home, end: true },
+  { to: '/docs', label: 'Docs', icon: Book, end: false },
 ]
 
 export function SiteHeader() {
@@ -28,7 +28,7 @@ export function SiteHeader() {
               className={({ isActive }) =>
                 `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-[color:var(--tk-primary-soft)] text-[color:var(--tk-text-primary)]'
+                    ? 'bg-[color:var(--tk-surface-container-high)] text-[color:var(--tk-text-primary)]'
                     : 'text-[color:var(--tk-text-secondary)] hover:text-[color:var(--tk-text-primary)]'
                 }`
               }
@@ -43,7 +43,7 @@ export function SiteHeader() {
           <IconButton
             variant="ghost"
             size="md"
-            icon={theme === 'dark' ? SunIcon : MoonIcon}
+            icon={theme === 'dark' ? Sun : Moon}
             label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             onClick={toggle}
           />
@@ -54,7 +54,7 @@ export function SiteHeader() {
               <IconButton
                 variant="ghost"
                 size="md"
-                icon={HamburgerMenuIcon}
+                icon={Menu}
                 label="Open navigation"
                 className="md:hidden"
               />
@@ -78,7 +78,7 @@ export function SiteHeader() {
                         className={({ isActive }) =>
                           `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                             isActive
-                              ? 'bg-[color:var(--tk-primary-soft)] text-[color:var(--tk-text-primary)]'
+                              ? 'bg-[color:var(--tk-surface-container-high)] text-[color:var(--tk-text-primary)]'
                               : 'text-[color:var(--tk-text-secondary)] hover:bg-[color:var(--tk-surface-sunken)]'
                           }`
                         }
@@ -88,12 +88,12 @@ export function SiteHeader() {
                       </NavLink>
                     )
                   })}
-                  <div className="my-1 h-px bg-[color:var(--tk-border)]" />
+                  <div className="my-1 h-px bg-[color:var(--tk-surface-container-highest)]" />
                   <button
                     onClick={toggle}
                     className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[color:var(--tk-text-secondary)] transition-colors hover:bg-[color:var(--tk-surface-sunken)]"
                   >
-                    {theme === 'dark' ? <SunIcon size={18} /> : <MoonIcon size={18} />}
+                    {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
                     {theme === 'dark' ? 'Light theme' : 'Dark theme'}
                   </button>
                 </div>

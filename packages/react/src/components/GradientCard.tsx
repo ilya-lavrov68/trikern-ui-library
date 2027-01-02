@@ -12,7 +12,7 @@ import { gradientCss, type GradientDirection } from './Gradient'
 const gradientCardVariant = cva(
   [
     'relative overflow-hidden rounded-[var(--tk-card-radius)]',
-    'border shadow-[var(--tk-shadow-md)]',
+    'shadow-[var(--tk-shadow-md)]',
     'text-[color:var(--tk-text-inverse)]',
   ],
   {

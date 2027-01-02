@@ -39,11 +39,11 @@ export function Avatar({ name, size = 'md', source, ring, gradientRing = 'brand'
       <View
         style={[
           styles.base,
-          { width: dim, height: dim, backgroundColor: c.primarySoft, borderColor: c.border },
+          { width: dim, height: dim, backgroundColor: c.surfaceContainerHigh },
           style,
         ]}
       >
-        {source ? source : <Text style={[styles.text, { color: c.primarySoftText, fontSize: dim * 0.38 }, textStyle]}>{initials(name)}</Text>}
+        {source ? source : <Text style={[styles.text, { color: c.textPrimary, fontSize: dim * 0.38 }, textStyle]}>{initials(name)}</Text>}
       </View>
     )
   }
@@ -55,10 +55,10 @@ export function Avatar({ name, size = 'md', source, ring, gradientRing = 'brand'
         <View
           style={[
             styles.base,
-            { width: dim, height: dim, backgroundColor: c.surface, borderColor: c.border },
+            { width: dim, height: dim, backgroundColor: c.surfaceContainerLowest },
           ]}
         >
-          {source ? source : <Text style={[styles.text, { color: c.primarySoftText, fontSize: dim * 0.38 }, textStyle]}>{initials(name)}</Text>}
+          {source ? source : <Text style={[styles.text, { color: c.textPrimary, fontSize: dim * 0.38 }, textStyle]}>{initials(name)}</Text>}
         </View>
       </LinearGradient>
     </View>
@@ -70,7 +70,6 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
     overflow: 'hidden',
   },
   ringWrap: {

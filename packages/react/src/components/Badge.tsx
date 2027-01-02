@@ -10,25 +10,24 @@ const badgeVariants = cva(
   [
     'inline-flex items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-pill)]',
     'px-3 py-1 text-xs font-medium leading-none',
-    'border transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+    'transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)]',
   ],
   {
     variants: {
       variant: {
-        /** Neutral outline. */
-        outline: 'border-[color:var(--tk-border)] bg-transparent text-[color:var(--tk-text-secondary)]',
+        /** Neutral tonal fill. */
+        outline: 'bg-[color:var(--tk-surface-container-high)] text-[color:var(--tk-text-secondary)]',
         /** Neutral soft fill. */
-        soft: 'border-transparent bg-[color:var(--tk-surface-sunken)] text-[color:var(--tk-text-secondary)]',
-        /** Brand soft fill. */
-        primary:
-          'border-transparent bg-[color:var(--tk-primary-soft)] text-[color:var(--tk-primary-soft-text)]',
+        soft: 'bg-[color:var(--tk-surface-container-low)] text-[color:var(--tk-text-secondary)]',
+        /** Monochrome strong fill (no brand blue). */
+        primary: 'bg-[color:var(--tk-surface-container-highest)] text-[color:var(--tk-text-primary)]',
         success:
-          'border-transparent bg-[color:var(--tk-success-soft)] text-[color:var(--tk-success-soft-text)]',
+          'bg-[color:var(--tk-success-soft)] text-[color:var(--tk-success-soft-text)]',
         warning:
-          'border-transparent bg-[color:var(--tk-warning-soft)] text-[color:var(--tk-warning-soft-text)]',
+          'bg-[color:var(--tk-warning-soft)] text-[color:var(--tk-warning-soft-text)]',
         danger:
-          'border-transparent bg-[color:var(--tk-danger-soft)] text-[color:var(--tk-danger-soft-text)]',
-        info: 'border-transparent bg-[color:var(--tk-info-soft)] text-[color:var(--tk-info-soft-text)]',
+          'bg-[color:var(--tk-danger-soft)] text-[color:var(--tk-danger-soft-text)]',
+        info: 'bg-[color:var(--tk-surface-container-highest)] text-[color:var(--tk-text-primary)]',
         /** Matte glass surface. */
         glass: 'tk-glass text-[color:var(--tk-text-primary)]',
       },
@@ -75,11 +74,11 @@ export interface StatusIndicatorProps extends React.HTMLAttributes<HTMLSpanEleme
 
 const statusTone: Record<NonNullable<StatusIndicatorProps['tone']>, string> = {
   neutral: 'bg-[color:var(--tk-text-tertiary)]',
-  primary: 'bg-[color:var(--tk-primary)]',
+  primary: 'bg-[color:var(--tk-text-primary)]',
   success: 'bg-[color:var(--tk-success)]',
   warning: 'bg-[color:var(--tk-warning)]',
   danger: 'bg-[color:var(--tk-danger)]',
-  info: 'bg-[color:var(--tk-info)]',
+  info: 'bg-[color:var(--tk-text-primary)]',
 }
 
 export function StatusIndicator({

@@ -52,7 +52,7 @@ export interface BottomNavProps {
 export function BottomNav({ children, style }: BottomNavProps) {
   const c = useColors()
   return (
-    <View style={[styles.nav, { backgroundColor: c.glass, borderColor: c.border }, style]}>
+    <View style={[styles.nav, { backgroundColor: c.glass }, style]}>
       {children}
     </View>
   )
@@ -65,12 +65,16 @@ export function BottomNavItem({ label, icon, active, onPress }: BottomNavItemPro
       onPress={onPress}
       accessibilityRole="tab"
       accessibilityState={{ selected: Boolean(active) }}
-      style={({ pressed }) => [styles.item, { opacity: pressed ? 0.6 : 1 }]}
+      style={({ pressed }) => [
+        styles.item,
+        active && { backgroundColor: c.surfaceContainerHigh, borderRadius: tokens.radii['xl'] },
+        { opacity: pressed ? 0.6 : 1 },
+      ]}
     >
       <View style={[styles.iconWrap, active && { transform: [{ scale: 1.12 }] }]}>
         {icon}
       </View>
-      <Text style={[styles.label, { color: active ? c.primary : c.textTertiary }]}>{label}</Text>
+      <Text style={[styles.label, { color: active ? c.textPrimary : c.textTertiary }]}>{label}</Text>
     </Pressable>
   )
 }
@@ -80,7 +84,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-around',
-    borderTopWidth: 1,
     paddingBottom: 16,
     paddingTop: 8,
     paddingHorizontal: tokens.spacing.sm,

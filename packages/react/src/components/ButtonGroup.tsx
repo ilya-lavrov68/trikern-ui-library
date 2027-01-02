@@ -3,13 +3,18 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../utils/cn'
 
 /**
- * ButtonGroup — clusters buttons with consistent spacing and an optional
- * merged/connected look.
+ * ButtonGroup — clusters buttons with consistent spacing.
+ *
+ * Two MD3 arrangements:
+ *  - `standard`: buttons separated by a gap, each with its own radius.
+ *  - `connected`: a single monochrome surface with no gaps; children share
+ *    the group radius at the outer ends and are divided by hairline
+ *    separators. This matches the reference "group of buttons".
  */
 const buttonGroupVariants = cva(
   [
-    'inline-flex items-center gap-2',
-    '[&>button]:focus-visible:outline-none [&>button]:focus-visible:shadow-[0_0_0_3px_var(--tk-focus-ring)]',
+    'inline-flex items-center',
+    '[&>button,&>a]:focus-visible:outline-none [&>button,&>a]:focus-visible:shadow-[0_0_0_3px_var(--tk-focus-ring)]',
   ],
   {
     variants: {
@@ -17,15 +22,17 @@ const buttonGroupVariants = cva(
         horizontal: 'flex-row',
         vertical: 'flex-col items-stretch',
       },
-      /** Connected look: buttons share a single surface. */
+      /** Connected look: one shared monochrome surface, no gaps. */
       connected: {
-        true: '[&>*]:rounded-none [&>*:first-child]:rounded-l-[var(--tk-btn-radius)] [&>*:last-child]:rounded-r-[var(--tk-btn-radius)] [&>*+*]:ml-px',
-        false: '',
-      },
-      size: {
-        sm: '',
-        md: '',
-        lg: '',
+        true: [
+          'gap-0 rounded-[var(--tk-btn-radius)]',
+          'bg-[color:var(--tk-surface-container-high)]',
+          '[&>button,&>a]:rounded-none [&>button:first-child,&>a:first-child]:rounded-l-[var(--tk-btn-radius)]',
+          '[&>button:last-child,&>a:last-child]:rounded-r-[var(--tk-btn-radius)]',
+          '[&>button+button,&>a+a,&>button+a,&>a+button]:-ml-px',
+          '[&>button+button,&>a+a,&>button+a,&>a+button]:border-l border-[color:var(--tk-surface-container-high)]',
+        ],
+        false: 'gap-2',
       },
     },
     defaultVariants: {
@@ -54,8 +61,9 @@ ButtonGroup.displayName = 'ButtonGroup'
 export { buttonGroupVariants }
 
 /**
- * ToggleGroup — a set of mutually-exclusive toggle buttons.
- * Uses radiogroup semantics for accessibility.
+ * ToggleGroup — a set of mutually-exclusive toggle buttons on a monochrome
+ * sunken surface. Active button is raised (MD3 ToggleButton). Radiogroup
+ * semantics for accessibility.
  */
 export interface ToggleGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   value?: string
@@ -93,8 +101,8 @@ export const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
         ref={ref}
         role={multiple ? 'group' : 'radiogroup'}
         className={cn(
-          'inline-flex items-center gap-1 rounded-[var(--radius-lg)] p-1',
-          'bg-[color:var(--tk-surface-sunken)] border border-[color:var(--tk-border)]',
+          'inline-flex items-center gap-1 rounded-[var(--tk-btn-radius)] p-1',
+          'bg-[color:var(--tk-surface-container-high)]',
           className,
         )}
         {...props}
@@ -111,13 +119,13 @@ export const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
               aria-checked={active}
               onClick={() => handleToggle(child.props.value)}
               className={cn(
-                'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] font-medium transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+                'inline-flex items-center justify-center gap-1.5 whitespace-nowrap font-medium transition-colors duration-[var(--duration-fast)] ease-[var(--ease-emphasized)]',
                 size === 'sm' && 'px-2.5 py-1 text-xs',
                 size === 'md' && 'px-3.5 py-1.5 text-sm',
                 size === 'lg' && 'px-5 py-2 text-[0.875rem]',
                 active
-                  ? 'bg-[color:var(--tk-surface-raised)] text-[color:var(--tk-text-primary)] shadow-[var(--tk-shadow-xs)]'
-                  : 'text-[color:var(--tk-text-secondary)] hover:text-[color:var(--tk-text-primary)]',
+                  ? 'rounded-[var(--radius-sm)] bg-[color:var(--tk-surface-raised)] text-[color:var(--tk-text-primary)] shadow-[var(--tk-shadow-xs)]'
+                  : 'rounded-[var(--radius-sm)] text-[color:var(--tk-text-secondary)] hover:text-[color:var(--tk-text-primary)]',
                 'focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--tk-focus-ring)]',
               )}
             >

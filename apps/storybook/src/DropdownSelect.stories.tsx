@@ -13,7 +13,7 @@ import {
   SelectGroup,
   SelectSeparator,
 } from '@trikern/react'
-import { SettingsIcon, DownloadIcon, ShareIcon, TrashBin2Icon } from '@solar-icons/react/linear'
+import { Settings, Download, Share, Bin2 } from '@keyline-icons/react/fill'
 
 const meta: Meta = {
   title: 'Molecules/Dropdown & Select',
@@ -31,17 +31,17 @@ export const DropdownMenuDemo: Story = {
       <DropdownMenuLabel>Actions</DropdownMenuLabel>
       <DropdownMenuGroup>
         <DropdownMenuItem>
-          <SettingsIcon className="h-4 w-4" /> Settings
+          <Settings className="h-4 w-4" /> Settings
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <DownloadIcon className="h-4 w-4" /> Download
+          <Download className="h-4 w-4" /> Download
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <ShareIcon className="h-4 w-4" /> Share
+          <Share className="h-4 w-4" /> Share
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
-          <TrashBin2Icon className="h-4 w-4" /> Delete
+          <Bin2 className="h-4 w-4" /> Delete
         </DropdownMenuItem>
       </DropdownMenuGroup>
     </DropdownMenu>

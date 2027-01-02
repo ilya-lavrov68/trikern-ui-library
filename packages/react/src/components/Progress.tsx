@@ -9,7 +9,8 @@ import { cn } from '../utils/cn'
 type ProgressTone = 'primary' | 'success' | 'warning' | 'danger'
 
 const toneColor: Record<ProgressTone, string> = {
-  primary: 'var(--tk-primary)',
+  // Monochrome: primary fill is the strong text/inverse tone (no brand blue).
+  primary: 'var(--tk-text-primary)',
   success: 'var(--tk-success)',
   warning: 'var(--tk-warning)',
   danger: 'var(--tk-danger)',

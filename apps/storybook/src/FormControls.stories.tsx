@@ -12,7 +12,7 @@ import {
   RadioGroup,
   Slider,
 } from '@trikern/react'
-import { MagnifierIcon, CloseIcon } from '@solar-icons/react/linear'
+import { Search, X } from '@keyline-icons/react/fill'
 
 const meta: Meta = {
   title: 'Primitives/FormControls',
@@ -35,12 +35,12 @@ export const TextInput: Story = {
 
       <div className="space-y-1.5">
         <Label htmlFor="search">Search</Label>
-        <Input id="search" placeholder="Search anything…" prefix={<MagnifierIcon className="h-4 w-4" />} />
+        <Input id="search" placeholder="Search anything…" prefix={<Search className="h-4 w-4" />} />
       </div>
 
       <div className="space-y-1.5">
         <Label htmlFor="code">Error field</Label>
-        <Input id="code" state="error" placeholder="Invalid input" suffix={<CloseIcon className="h-4 w-4" />} />
+        <Input id="code" state="error" placeholder="Invalid input" suffix={<X className="h-4 w-4" />} />
         <ErrorText>This field is required.</ErrorText>
       </div>
 

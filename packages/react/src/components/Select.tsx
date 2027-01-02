@@ -11,17 +11,17 @@ import { cn } from '../utils/cn'
 const selectTriggerVariants = cva(
   [
     'inline-flex h-[var(--tk-input-height)] w-full items-center justify-between gap-2 rounded-[var(--tk-input-radius)]',
-    'border bg-[color:var(--tk-input-bg)] px-4 text-sm text-[color:var(--tk-text-primary)]',
-    'transition-[border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
-    'focus:outline-none focus:border-[color:var(--tk-input-border-focus)] focus:shadow-[0_0_0_3px_var(--tk-input-ring)]',
+    'bg-[color:var(--tk-surface-container-high)] px-4 text-sm text-[color:var(--tk-text-primary)]',
+    'transition-[background-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+    'focus:outline-none focus:shadow-[0_0_0_3px_var(--tk-input-ring)]',
     'disabled:cursor-not-allowed disabled:opacity-[0.45]',
     '[&>svg]:pointer-events-none',
   ],
   {
     variants: {
       state: {
-        default: 'border-[color:var(--tk-input-border)] hover:border-[color:var(--tk-input-border-hover)]',
-        error: 'border-[color:var(--tk-danger)] focus:border-[color:var(--tk-danger)]',
+        default: 'hover:bg-[color:var(--tk-surface-container-highest)]',
+        error: 'bg-[color:var(--tk-surface-container-highest)] focus:shadow-[0_0_0_3px_rgb(229_72_77_/_0.3)]',
       },
       size: {
         sm: 'h-9 px-3 text-sm',
@@ -70,7 +70,7 @@ export function Select({
       </SelectPrimitive.Trigger>
       <SelectPrimitive.Portal>
         <SelectPrimitive.Content
-          className="z-[var(--tk-z-dropdown)] overflow-hidden rounded-[var(--tk-overlay-radius)] bg-[color:var(--tk-overlay-bg)] border border-[color:var(--tk-overlay-border)] shadow-[var(--tk-shadow-lg)]"
+          className="z-[var(--tk-z-dropdown)] overflow-hidden rounded-[var(--tk-overlay-radius)] bg-[color:var(--tk-overlay-bg)] shadow-[var(--tk-shadow-lg)]"
           position="popper"
           sideOffset={8}
         >
@@ -111,8 +111,8 @@ export const SelectItem = React.forwardRef<
     className={cn(
       'relative flex cursor-pointer select-none items-center rounded-[var(--radius-sm)] px-2.5 py-1.5 text-sm text-[color:var(--tk-text-primary)] outline-none',
       'transition-colors duration-[var(--duration-fast)]',
-      'focus:bg-[color:var(--tk-primary-soft)] focus:text-[color:var(--tk-primary-soft-text)]',
-      'data-[state=checked]:font-medium data-[state=checked]:text-[color:var(--tk-primary)]',
+      'focus:bg-[color:var(--tk-surface-container-highest)]',
+      'data-[state=checked]:font-medium data-[state=checked]:text-[color:var(--tk-text-primary)]',
       className,
     )}
     {...props}
@@ -133,7 +133,7 @@ export const SelectSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.Separator
     ref={ref}
-    className={cn('-mx-1 my-1 h-px bg-[color:var(--tk-border)]', className)}
+    className={cn('-mx-1 my-1 h-px bg-[color:var(--tk-surface-container-highest)]', className)}
     {...props}
   />
 ))

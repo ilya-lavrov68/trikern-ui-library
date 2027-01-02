@@ -11,9 +11,9 @@ import { cn } from '../utils/cn'
 const tooltipContentVariants = cva(
   [
     'pointer-events-none z-[var(--tk-z-tooltip)]',
-    'rounded-[var(--radius-sm)] border px-2.5 py-1.5 text-xs font-medium',
-    'bg-[color:var(--tk-surface-raised)] text-[color:var(--tk-text-primary)]',
-    'border-[color:var(--tk-border)] shadow-[var(--tk-shadow-md)]',
+    'rounded-[var(--radius-sm)] px-2.5 py-1.5 text-xs font-medium',
+    'bg-[color:var(--tk-surface-container-highest)] text-[color:var(--tk-text-primary)]',
+    'shadow-[var(--tk-shadow-md)]',
     'transition-opacity duration-[var(--duration-fast)] ease-[var(--ease-out)]',
     'opacity-0',
   ],

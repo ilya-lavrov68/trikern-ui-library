@@ -36,7 +36,7 @@ export function Switch({ value, defaultValue, onValueChange, disabled, style }: 
       style={[
         styles.track,
         {
-          backgroundColor: checked ? c.primary : c.border,
+          backgroundColor: checked ? c.surfaceInverse : c.surfaceContainerHigh,
           opacity: disabled ? 0.5 : 1,
         },
         style,
@@ -47,7 +47,7 @@ export function Switch({ value, defaultValue, onValueChange, disabled, style }: 
           styles.thumb,
           {
             transform: [{ translateX: checked ? tokens.spacing.sm : 0 }],
-            backgroundColor: c.textOnPrimary,
+            backgroundColor: c.surfaceRaised,
           },
         ]}
       />

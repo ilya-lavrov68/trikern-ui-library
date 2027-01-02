@@ -8,10 +8,9 @@ import { cn } from '../utils/cn'
 const kbdVariants = cva(
   [
     'inline-flex items-center justify-center min-w-[1.5rem] rounded-[var(--radius-xs)]',
-    'border border-[color:var(--tk-border)] bg-[color:var(--tk-surface-raised)]',
+    'bg-[color:var(--tk-surface-container-highest)]',
     'font-mono text-[0.75rem] font-medium text-[color:var(--tk-text-secondary)]',
     'shadow-[var(--tk-shadow-xs)]',
-    '[box-shadow:inset_0_-1px_0_rgb(0_0_0_/_0.04)]',
   ],
   {
     variants: {

@@ -20,15 +20,15 @@ const sideClasses: Record<SheetSide, string> = {
 const sheetContentVariant = cva(
   [
     'z-[var(--tk-z-modal)] fixed flex flex-col',
-    'bg-[color:var(--tk-overlay-bg)] border shadow-[var(--tk-shadow-xl)]',
+    'bg-[color:var(--tk-overlay-bg)] shadow-[var(--tk-shadow-xl)]',
     'focus:outline-none',
   ],
   {
     variants: {
-      variant: {
-        glass: 'tk-glass',
-        solid: '',
-      },
+        variant: {
+          glass: 'tk-glass',
+          solid: 'bg-[color:var(--tk-overlay-bg-solid)]',
+        },
     },
     defaultVariants: { variant: 'glass' },
   },

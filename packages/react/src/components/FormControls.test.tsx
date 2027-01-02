@@ -74,7 +74,7 @@ describe('Input', () => {
 
   it('applies the error state class', () => {
     const { container } = render(<Input state="error" placeholder="bad" />)
-    expect(container.querySelector('input')).toHaveClass('border-[color:var(--tk-danger)]')
+    expect(container.querySelector('input')).toHaveClass('bg-[color:var(--tk-surface-container-highest)]')
   })
 })
 

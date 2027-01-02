@@ -17,20 +17,20 @@ export interface BadgeProps {
 
 const toneBg: Record<BadgeTone, (c: ReturnType<typeof useColors>) => string> = {
   neutral: (c) => c.surfaceSunken,
-  primary: (c) => c.primarySoft,
+  primary: (c) => c.surfaceContainerHighest,
   success: (c) => c.success,
   warning: (c) => c.warning,
   danger: (c) => c.danger,
-  info: (c) => c.info,
+  info: (c) => c.surfaceContainerHighest,
 }
 
 const toneFg: Record<BadgeTone, (c: ReturnType<typeof useColors>) => string> = {
   neutral: (c) => c.textSecondary,
-  primary: (c) => c.primarySoftText,
+  primary: (c) => c.textPrimary,
   success: (c) => c.textOnPrimary,
   warning: (c) => c.textOnPrimary,
   danger: (c) => c.textOnPrimary,
-  info: (c) => c.textOnPrimary,
+  info: (c) => c.textPrimary,
 }
 
 export function Badge({ children, tone = 'neutral', style, textStyle }: BadgeProps) {

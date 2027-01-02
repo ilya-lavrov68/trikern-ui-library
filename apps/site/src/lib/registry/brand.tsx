@@ -1,24 +1,14 @@
 import {
   Gradient,
   GradientCard,
-  BigNumber,
-  Checklist,
-  ChecklistItem,
-  IconTray,
-  IconTrayItem,
-  PromoCard,
-  AssetRow,
-  AgentCard,
-  ProgressCard,
 } from '@trikern/react'
-import { BoxIcon, FolderIcon, StarIcon } from '@solar-icons/react/linear'
 import type { Category } from './types'
 import { Preview, SectionLabel } from './types'
 
 export const brand: Category = {
   id: 'brand',
   title: 'Brand Reference',
-  description: 'The reference-mockup patterns: gradients, wallet metrics, onboarding, AI and content.',
+  description: 'The separate gradient components. UI surfaces stay monochrome.',
   entries: [
     {
       slug: 'gradient',
@@ -53,131 +43,6 @@ export const brand: Category = {
       ),
       usage: `<GradientCard name="pastel">Content</GradientCard>
 <GradientCard name="teal" overlay="glass">Content</GradientCard>`,
-    },
-    {
-      slug: 'big-number',
-      title: 'BigNumber',
-      description: 'An oversized, high-hierarchy metric for balances and KPIs.',
-      Example: () => (
-        <Preview>
-          <BigNumber value="12,480.75" prefix="$" label="Total balance" size="xl" />
-          <BigNumber value="3,204.10" prefix="€" label="Available" size="lg" />
-        </Preview>
-      ),
-      usage: `<BigNumber value="12,480.75" prefix="$" label="Total balance" size="xl" />`,
-    },
-    {
-      slug: 'checklist',
-      title: 'Checklist',
-      description: 'An onboarding checklist with circular done / progress / idle markers.',
-      Example: () => (
-        <Preview>
-          <div className="w-80">
-            <Checklist>
-              <ChecklistItem title="Connect your bank" state="done" description="Verified" />
-              <ChecklistItem title="Add a payment method" state="done" />
-              <ChecklistItem title="Complete KYC" state="active" progress={42} description="In progress" />
-              <ChecklistItem title="Set up notifications" state="idle" />
-            </Checklist>
-          </div>
-        </Preview>
-      ),
-      usage: `<Checklist>
-  <ChecklistItem title="Connect bank" state="done" />
-  <ChecklistItem title="Complete KYC" state="active" progress={42} />
-</Checklist>`,
-    },
-    {
-      slug: 'icon-tray',
-      title: 'IconTray',
-      description: 'A translucent patch of circular app-icon buttons for connections.',
-      Example: () => (
-        <Preview>
-          <IconTray className="w-80">
-            <div className="flex flex-wrap justify-center gap-3">
-              <IconTrayItem label="ClickUp" badge="Connect ClickUp" active icon={<BoxIcon size={20} />} />
-              <IconTrayItem label="GitHub" badge="Connect GitHub" icon={<FolderIcon size={20} />} />
-              <IconTrayItem label="Slack" badge="Connect Slack" icon={<StarIcon size={20} />} />
-            </div>
-          </IconTray>
-        </Preview>
-      ),
-      usage: `<IconTray className="w-80">
-  <IconTrayItem label="GitHub" badge="Connect GitHub" icon={<FolderIcon />} />
-</IconTray>`,
-    },
-    {
-      slug: 'promo-card',
-      title: 'PromoCard',
-      description: 'A promotional card with a media area, text and an action.',
-      Example: () => (
-        <Preview>
-          <div className="w-96">
-            <PromoCard
-              media={<div className="flex h-full w-full items-center justify-center text-3xl">💳</div>}
-              title="Get a free virtual card"
-              description="Instant setup, no monthly fees. Spend globally with confidence."
-            />
-          </div>
-        </Preview>
-      ),
-      usage: `<PromoCard
-  media={<div>💳</div>}
-  title="Get a free virtual card"
-  description="Instant setup, no fees."
-/>`,
-    },
-    {
-      slug: 'asset-row',
-      title: 'AssetRow',
-      description: 'A stock/asset row with name, amount and change badge.',
-      Example: () => (
-        <Preview>
-          <div className="w-96">
-            <AssetRow name="Apple Inc." symbol="AAPL" amount="$189.42" change={1.24} icon={<BoxIcon />} />
-            <AssetRow name="Tesla Inc." symbol="TSLA" amount="$412.06" change={-0.82} icon={<BoxIcon />} />
-            <AssetRow name="NVIDIA Corp" symbol="NVDA" amount="$875.30" change={2.45} icon={<BoxIcon />} />
-          </div>
-        </Preview>
-      ),
-      usage: `<AssetRow name="Apple" symbol="AAPL" amount="$189.42" change={1.24} />`,
-    },
-    {
-      slug: 'agent-card',
-      title: 'AgentCard',
-      description: 'An AI interaction card with a translucent header and thinking state.',
-      Example: () => (
-        <Preview>
-          <div className="w-96">
-            <AgentCard header="User Query" headerTrailing="⚙ Single Agent" thinking>
-              <p className="text-sm text-[color:var(--tk-text-secondary)]">
-                Generating a plan based on your request and available connections.
-              </p>
-            </AgentCard>
-          </div>
-        </Preview>
-      ),
-      usage: `<AgentCard
-  header="User Query"
-  headerTrailing="Single Agent"
-  thinking
->
-  <p>Thinking…</p>
-</AgentCard>`,
-    },
-    {
-      slug: 'progress-card',
-      title: 'ProgressCard',
-      description: 'An onboarding progress block with a large percentage and track.',
-      Example: () => (
-        <Preview>
-          <div className="w-96">
-            <ProgressCard value={4} title="Onboarding" description="Complete the steps to unlock all features." />
-            <ProgressCard value={68} title="Setup" description="Almost there." />
-          </div>
-        </Preview>
-      ),
-      usage: `<ProgressCard value={4} title="Onboarding" description="Complete the steps." />`,
     },
   ],
 }

@@ -33,14 +33,14 @@ export const Variants: Story = {
         </CardBody>
       </Card>
 
-      <Card variant="bordered">
+      <Card variant="raised">
         <CardHeader>
-          <CardTitle>Bordered</CardTitle>
-          <CardDescription>Flat, no shadow.</CardDescription>
+          <CardTitle>Raised</CardTitle>
+          <CardDescription>Mid tonal surface.</CardDescription>
         </CardHeader>
         <CardBody>
           <p className="text-sm text-[color:var(--tk-text-secondary)]">
-            A lightweight surface defined by its edge.
+            A lightweight surface defined by its tone.
           </p>
         </CardBody>
       </Card>

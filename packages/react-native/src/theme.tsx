@@ -97,6 +97,14 @@ export function useColors() {
       surface: dark ? '#15131A' : '#FFFFFF',
       surfaceRaised: dark ? '#1E1B25' : '#FFFFFF',
       surfaceSunken: dark ? '#100E15' : '#F3F3F4',
+      // MD3 surface-container scale — tonal steps for differentiating
+      // elements WITHOUT borders (the reference has no rims; separation is
+      // by shade). lowest ~ page, highest ~ strongest grouping surface.
+      surfaceContainerLowest: dark ? '#100E15' : '#FFFFFF',
+      surfaceContainerLow: dark ? '#18161D' : '#F5F5F6',
+      surfaceContainer: dark ? '#1E1B25' : '#F0F0F1',
+      surfaceContainerHigh: dark ? '#272429' : '#E9E9EA',
+      surfaceContainerHighest: dark ? '#322F35' : '#E2E2E3',
       glass: dark ? 'rgba(30, 27, 37, 0.72)' : 'rgba(255, 255, 255, 0.72)',
       glassStrong: dark ? 'rgba(30, 27, 37, 0.9)' : 'rgba(255, 255, 255, 0.9)',
       // lines
@@ -107,6 +115,9 @@ export function useColors() {
       textSecondary: dark ? 'rgba(245,245,247,0.66)' : 'rgba(29,27,32,0.62)',
       textTertiary: dark ? 'rgba(245,245,247,0.42)' : 'rgba(29,27,32,0.42)',
       textOnPrimary: t.brand.white,
+      // inverse pair — monochrome filled/active surfaces (no brand blue)
+      surfaceInverse: dark ? '#F7F7F8' : t.brand.ink,
+      textInverse: dark ? '#1D1B20' : t.brand.white,
       // brand & status
       primary: t.colors.primary,
       primaryHover: t.colors.primaryHover,

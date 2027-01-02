@@ -24,19 +24,19 @@ body {
 }
 
 /* ------------------------------------------------------------------ *
- * Site ambient backdrop — dark-first, vibrant gradient mesh.          *
- * The references are dark screens with rich, saturated gradient light  *
- * behind the glass (teal, violet, magenta, amber). Static radial      *
- * gradients act as a directional light source — no animated blobs.    *
+ * Site ambient backdrop — dark-first, monochrome tonal smoke.        *
+ * Monochrome direction: no brand blue, no violet/magenta/teal. The   *
+ * ambient light is built from surface-container tones only, so glass  *
+ * surfaces behind it still read as frosted material — never glossy.   *
  * ------------------------------------------------------------------ */
 .site-backdrop {
   position: relative;
   background-color: var(--tk-surface-base);
   background-image:
-    radial-gradient(60rem 46rem at 82% -12%, rgb(24 87 251 / 0.28), transparent 55%),
-    radial-gradient(52rem 40rem at 10% 4%, rgb(54 25 182 / 0.26), transparent 55%),
-    radial-gradient(50rem 40rem at 55% 112%, rgb(9 92 115 / 0.24), transparent 60%),
-    radial-gradient(38rem 30rem at 96% 70%, rgb(102 57 90 / 0.20), transparent 55%);
+    radial-gradient(60rem 46rem at 82% -12%, rgb(255 255 255 / 0.06), transparent 55%),
+    radial-gradient(52rem 40rem at 10% 4%, rgb(255 255 255 / 0.045), transparent 55%),
+    radial-gradient(50rem 40rem at 55% 112%, rgb(0 0 0 / 0.08), transparent 60%),
+    radial-gradient(38rem 30rem at 96% 70%, rgb(0 0 0 / 0.06), transparent 55%);
 }
 
 /* A faint matte grain across the whole canvas — the "mandatory noise"
@@ -59,9 +59,9 @@ body {
   z-index: 1;
 }
 
-/* Subtle top hairline for the sticky header */
+/* Subtle tonal divider for the sticky header (no border-rim) */
 .site-header-border {
-  border-bottom: 1px solid var(--tk-border);
+  border-bottom: 1px solid var(--tk-surface-container-highest);
 }
 
 /* ------------------------------------------------------------------ *
@@ -82,30 +82,20 @@ body {
 
 /* ------------------------------------------------------------------ *
  * Docs preview "stage" — the surface where components are demoed.      *
- * A vibrant gradient gives the glass components behind-blur material,  *
- * so backdrop-filter + noise are actually visible instead of looking  *
- * like plain rectangles.                                              *
+ * Monochrome tonal surface: a subtle tonal gradient gives glass        *
+ * components behind-blur material so backdrop-filter + noise read      *
+ * as frosted, not as flat rectangles. No highlights, no borders.      *
  * ------------------------------------------------------------------ */
 .stage {
   position: relative;
   overflow: hidden;
   border-radius: var(--tk-card-radius);
-  border: 1px solid var(--tk-card-border);
-  background-color: var(--tk-surface-raised);
+  background-color: var(--tk-surface-container-highest);
   padding: 2rem;
   background-image:
-    radial-gradient(34rem 22rem at 12% -12%, rgb(24 87 251 / 0.22), transparent 60%),
-    radial-gradient(32rem 20rem at 100% 0%, rgb(54 25 182 / 0.24), transparent 55%),
-    radial-gradient(30rem 18rem at 50% 120%, rgb(9 92 115 / 0.20), transparent 60%);
-}
-
-/* A directional sheen across the stage so glass catches light. */
-.stage::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(115deg, rgb(255 255 255 / 0.05), transparent 45%);
+    radial-gradient(34rem 22rem at 12% -12%, rgb(255 255 255 / 0.05), transparent 60%),
+    radial-gradient(32rem 20rem at 100% 0%, rgb(0 0 0 / 0.06), transparent 55%),
+    radial-gradient(30rem 18rem at 50% 120%, rgb(0 0 0 / 0.05), transparent 60%);
 }
 
 .stage > * {
@@ -120,7 +110,7 @@ body {
   line-height: 1.6;
   background-color: var(--tk-surface-sunken);
   color: var(--tk-text-secondary);
-  border: 1px solid var(--tk-border);
+  border: 1px solid var(--tk-surface-container-highest);
   border-radius: var(--radius-lg);
   padding: 1rem 1.125rem;
   overflow-x: auto;
@@ -148,6 +138,6 @@ body {
 }
 .docs-nav-link[data-active="true"] {
   color: var(--tk-text-primary);
-  background-color: var(--tk-primary-soft);
+  background-color: var(--tk-surface-container-high);
   font-weight: 600;
 }

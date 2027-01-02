@@ -69,10 +69,10 @@ export const Radio = React.forwardRef<HTMLInputElement, RadioProps>(
         <span
           className={cn(
             'pointer-events-none inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full',
-            'border-2 transition-[border-color] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+            'transition-[background-color] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
             isChecked
-              ? 'border-[color:var(--tk-primary)]'
-              : 'border-[color:var(--tk-border-strong)]',
+              ? 'bg-[color:var(--tk-text-primary)]'
+              : 'bg-[color:var(--tk-surface-container-high)]',
             'peer-focus-visible:shadow-[0_0_0_3px_var(--tk-focus-ring)]',
             className,
           )}
@@ -80,7 +80,7 @@ export const Radio = React.forwardRef<HTMLInputElement, RadioProps>(
           <span
             aria-hidden
             className={cn(
-              'h-2.5 w-2.5 rounded-full bg-[color:var(--tk-primary)] transition-[transform,opacity] duration-[var(--duration-fast)] ease-[var(--ease-spring)]',
+              'h-2.5 w-2.5 rounded-full bg-[color:var(--tk-surface-inverse)] transition-[transform,opacity] duration-[var(--duration-fast)] ease-[var(--ease-spring)]',
               !isChecked && 'scale-0 opacity-0',
             )}
           />

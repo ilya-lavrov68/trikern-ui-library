@@ -11,7 +11,7 @@ import { cn } from '../utils/cn'
 const contentVariant = cva(
   [
     'z-[var(--tk-z-dropdown)] w-56 rounded-[var(--tk-overlay-radius)]',
-    'bg-[color:var(--tk-overlay-bg)] border border-[color:var(--tk-overlay-border)]',
+    'bg-[color:var(--tk-overlay-bg)]',
     'shadow-[var(--tk-shadow-lg)] p-1',
     'data-[state=open]:animate-[tk-menu-in_var(--duration-fast)_var(--ease-out)]',
     'data-[state=closed]:animate-[tk-menu-out_var(--duration-fast)_var(--ease-in-out)]',
@@ -21,7 +21,8 @@ const contentVariant = cva(
     variants: {
       variant: {
         glass: 'tk-glass',
-        solid: '',
+        // Solid: tonal raised surface (no glass tint).
+        solid: 'bg-[color:var(--tk-surface-raised)]',
       },
     },
     defaultVariants: { variant: 'glass' },
@@ -63,7 +64,7 @@ export const PopoverContent = React.forwardRef<
       className={cn(contentVariant({ variant }), className)}
       {...props}
     >
-      {!hideArrow && <PopoverArrow className="-translate-y-[calc(50%_-_6px)]" />}
+      {!hideArrow && <PopoverArrow className="-translate-y-[calc(50%_-_6px)] rotate-45" />}
       {children}
     </PopoverPrimitive.Content>
   </PopoverPrimitive.Portal>
@@ -73,7 +74,13 @@ PopoverContent.displayName = PopoverPrimitive.Content.displayName
 export const PopoverArrow = React.forwardRef<
   React.ElementRef<typeof PopoverPrimitive.Arrow>,
   React.ComponentProps<typeof PopoverPrimitive.Arrow>
->((props, ref) => <PopoverPrimitive.Arrow ref={ref} {...props} />)
+>(({ className, ...props }, ref) => (
+  <PopoverPrimitive.Arrow
+    ref={ref}
+    className={cn('tk-popover-arrow', className)}
+    {...props}
+  />
+))
 PopoverArrow.displayName = PopoverPrimitive.Arrow.displayName
 
 export const PopoverTitle = React.forwardRef<

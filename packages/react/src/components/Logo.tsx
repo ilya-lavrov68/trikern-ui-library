@@ -33,7 +33,8 @@ const toneClass: Record<NonNullable<LogoProps['tone']>, string> = {
   auto: 'text-current',
   light: 'text-white',
   dark: 'text-[#1d1b20]',
-  brand: 'text-[#1a58fb]',
+  // Monochrome: the brand tone is the strong text colour, not brand blue.
+  brand: 'text-[color:var(--tk-text-primary)]',
 }
 
 export function Logo({

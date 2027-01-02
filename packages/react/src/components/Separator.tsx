@@ -5,7 +5,7 @@ import { cn } from '../utils/cn'
 /**
  * Separator — a thin divider between content, or between groups.
  */
-const separatorVariants = cva('shrink-0 bg-[color:var(--tk-border)]', {
+const separatorVariants = cva('shrink-0 bg-[color:var(--tk-surface-container-highest)]', {
   variants: {
     orientation: {
       horizontal: 'h-px w-full',

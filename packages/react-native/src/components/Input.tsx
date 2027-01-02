@@ -45,8 +45,11 @@ export function Input({
         style={[
           styles.wrap,
           {
-            backgroundColor: c.surface,
-            borderColor: focused || error ? c.danger : c.border,
+            backgroundColor: error
+              ? c.surfaceContainerHighest
+              : focused
+                ? c.surfaceContainerHighest
+                : c.surfaceContainerHigh,
           },
         ]}
       >
@@ -78,7 +81,6 @@ const styles = StyleSheet.create({
   wrap: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1,
     borderRadius: tokens.radii.md,
     paddingHorizontal: tokens.spacing.sm,
     height: 44,

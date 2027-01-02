@@ -38,7 +38,7 @@ function Marker({ state, progress }: { state: ChecklistItemState; progress?: num
           styles.markerInner,
           {
             width: `${pct}%`,
-            backgroundColor: c.primary,
+            backgroundColor: c.textPrimary,
           },
         ]}
       />
@@ -52,10 +52,10 @@ function Marker({ state, progress }: { state: ChecklistItemState; progress?: num
 export function ChecklistItem({ title, description, state = 'idle', progress, onPress, style }: ChecklistItemProps) {
   const c = useColors()
   const bg =
-    state === 'done' ? 'rgba(16,185,129,0.10)' : state === 'active' ? 'rgba(26,88,251,0.10)' : 'transparent'
+    state === 'done' ? 'rgba(16,185,129,0.10)' : state === 'active' ? c.surfaceContainer : c.surfaceContainerLow
 
   const content = (
-    <View style={[styles.item, { backgroundColor: bg, borderColor: c.border }, style]}>
+    <View style={[styles.item, { backgroundColor: bg }, style]}>
       <Marker state={state} progress={progress} />
       <View style={styles.textWrap}>
         <Text style={[styles.title, { color: c.textPrimary }]}>{title}</Text>
@@ -87,7 +87,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.spacing.md,
     paddingVertical: tokens.spacing.sm + 2,
     borderRadius: tokens.radii.lg,
-    borderWidth: 1,
   },
   pressable: {
     // Pressable wraps the item; remove default highlight
