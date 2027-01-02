@@ -1,28 +1,35 @@
 import { Link } from 'react-router-dom'
-import { PageHeader, ButtonLink, Container } from '@trikern/react'
+import { ButtonLink, Container } from '@trikern/react'
 import { categories, totalComponents } from '../lib/registry'
-import { ArrowRightIcon } from '@solar-icons/react/linear'
+import { ArrowRight } from '@keyline-icons/react/fill'
 
 export function DocsHome() {
   const componentCategories = categories.filter((c) => c.entries.length > 0)
 
   return (
     <Container size="lg" className="py-8">
-      <PageHeader
-        title="Documentation"
-        description="A flat matte-glass component library for React 19, TypeScript and Tailwind CSS v4 — with a React Native package sharing the same tokens."
-        actions={
-          <ButtonLink
-            variant="soft"
-            size="sm"
-            href="https://github.com/ilya-lavrov68/trikern-ui-library"
-            target="_blank"
-            rel="noreferrer"
-          >
-            View on GitHub
-          </ButtonLink>
-        }
-      />
+      <div className="flex items-start justify-between gap-6">
+        <div className="min-w-0">
+          <div className="text-eyebrow mb-2">Documentation</div>
+          <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            Documentation
+          </h1>
+          <p className="mt-3 max-w-2xl text-[color:var(--tk-text-secondary)]">
+            A flat matte-glass component library for React 19, TypeScript and Tailwind CSS v4 — with a
+            React Native package sharing the same tokens.
+          </p>
+        </div>
+        <ButtonLink
+          variant="soft"
+          size="sm"
+          href="https://github.com/ilya-lavrov68/trikern-ui-library"
+          target="_blank"
+          rel="noreferrer"
+          className="shrink-0"
+        >
+          View on GitHub
+        </ButtonLink>
+      </div>
 
       {/* Install */}
       <section className="mt-12">
@@ -73,7 +80,7 @@ function App() {
             <Link
               key={c.id}
               to={`/docs/${c.id}/${c.entries[0].slug}`}
-              className="group flex items-center justify-between gap-4 rounded-[var(--tk-card-radius)] border border-[color:var(--tk-card-border)] bg-[color:var(--tk-card-bg)] p-5 transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[var(--tk-shadow-md)]"
+              className="group flex items-center justify-between gap-4 rounded-[var(--tk-card-radius)] bg-[color:var(--tk-surface-container-high)] p-5 transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[var(--tk-shadow-md)]"
             >
               <div className="min-w-0">
                 <h3 className="font-display text-sm font-semibold">{c.title}</h3>
@@ -85,7 +92,7 @@ function App() {
                 <span className="text-xs text-[color:var(--tk-text-tertiary)]">
                   {c.entries.length}
                 </span>
-                <ArrowRightIcon
+                <ArrowRight
                   size={16}
                   className="text-[color:var(--tk-text-tertiary)] transition-transform group-hover:translate-x-0.5 group-hover:text-[color:var(--tk-text-primary)]"
                 />

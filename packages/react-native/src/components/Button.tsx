@@ -4,7 +4,7 @@ import { tokens } from '@trikern/tokens'
 import { useColors } from '../theme'
 
 /**
- * Button — brand-blue button with the same variants as the web package.
+ * Button — monochrome-tonal button with the same variants as the web package.
  * Uses Pressable for press feedback (large, generous tap target).
  */
 export type ButtonVariant = 'primary' | 'secondary' | 'soft' | 'ghost' | 'outline' | 'destructive' | 'glass'
@@ -40,9 +40,9 @@ export function Button({
 
   const bg = (() => {
     switch (variant) {
-      case 'primary': return c.primary
+      case 'primary': return c.surfaceInverse
       case 'secondary': return c.surfaceRaised
-      case 'soft': return c.primarySoft
+      case 'soft': return c.surfaceContainerHigh
       case 'ghost': return 'transparent'
       case 'outline': return 'transparent'
       case 'destructive': return c.danger
@@ -52,9 +52,9 @@ export function Button({
 
   const fg = (() => {
     switch (variant) {
-      case 'primary': return c.textOnPrimary
+      case 'primary': return c.textInverse
       case 'secondary': return c.textPrimary
-      case 'soft': return c.primarySoftText
+      case 'soft': return c.textPrimary
       case 'ghost': return c.textPrimary
       case 'outline': return c.textPrimary
       case 'destructive': return c.textOnPrimary

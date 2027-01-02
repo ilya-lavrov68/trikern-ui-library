@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import { Popover, PopoverTrigger, PopoverContent, PopoverClose, IconButton } from '@trikern/react'
-import { BookIcon } from '@solar-icons/react/linear'
+import { Book } from '@keyline-icons/react/fill'
 import { DocsSidebar } from './DocsSidebar'
 
 /** Mobile-only bar that opens the docs navigation as a top popover. */
@@ -11,7 +11,7 @@ function MobileDocsNav() {
         <IconButton
           variant="soft"
           size="sm"
-          icon={BookIcon}
+          icon={Book}
           label="Contents"
           className="lg:hidden"
         />

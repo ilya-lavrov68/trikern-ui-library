@@ -8,7 +8,7 @@ import { useColors } from '../theme'
  *
  * RN has no CSS `backdrop-filter`, so true background blur requires a native
  * blur module (e.g. `expo-blur`). By default this renders the translucent,
- * frosted surface (the "glass" tint + border + large radius). Pass a
+ * frosted surface (the "glass" tint + large radius). Pass a
  * `blurRef` (a BlurView from expo-blur) to composite real blur behind it.
  */
 export interface GlassPanelProps {
@@ -39,8 +39,12 @@ export function GlassPanel({ children, style, variant = 'glass', blur, padding =
         ? c.surfaceSunken
         : c.surfaceRaised
 
+  // Glass is a separate theme: a translucent patch with blur + noise only —
+  // NO border (no rim). Non-glass surfaces (solid/sunken) are differentiated
+  // purely by tone — no hairline border, per the no-borders rule.
+
   return (
-    <View style={[styles.container, { backgroundColor: bg, borderColor: c.border, padding: padPreset[padding], borderRadius: tokens.radii['2xl'] }, style]}>
+    <View style={[styles.container, { backgroundColor: bg, padding: padPreset[padding], borderRadius: tokens.radii['2xl'] }, style]}>
       {blur ? <View style={StyleSheet.absoluteFill}>{blur}</View> : null}
       <View style={StyleSheet.absoluteFill} pointerEvents="none" />
       {children}
@@ -50,7 +54,6 @@ export function GlassPanel({ children, style, variant = 'glass', blur, padding =
 
 const styles = StyleSheet.create({
   container: {
-    borderWidth: 1,
     overflow: 'hidden',
   },
 })

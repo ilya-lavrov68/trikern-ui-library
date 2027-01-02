@@ -17,18 +17,18 @@ const overlayVariant = cva(
 const contentVariant = cva(
   [
     'z-[var(--tk-z-modal)] w-full max-w-sm rounded-[var(--tk-overlay-radius)]',
-    'bg-[color:var(--tk-overlay-bg)] border border-[color:var(--tk-overlay-border)]',
+    'bg-[color:var(--tk-overlay-bg)]',
     'shadow-[var(--tk-shadow-xl)] p-[var(--tk-card-padding)]',
-    'data-[state=open]:animate-[tk-menu-in_var(--duration-base)_var(--ease-out)]',
+    'data-[state=open]:animate-[tk-menu-in_var(--duration-base)_var(--ease-emphasized)]',
     'data-[state=closed]:animate-[tk-menu-out_var(--duration-fast)_var(--ease-in-out)]',
     'focus:outline-none',
   ],
   {
     variants: {
-      variant: {
-        glass: 'tk-glass',
-        solid: '',
-      },
+        variant: {
+          glass: 'tk-glass',
+          solid: 'bg-[color:var(--tk-overlay-bg-solid)]',
+        },
     },
     defaultVariants: { variant: 'glass' },
   },

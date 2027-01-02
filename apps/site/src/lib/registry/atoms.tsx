@@ -11,6 +11,8 @@ import {
   Skeleton,
   Progress,
   CircularProgress,
+  Snackbar,
+  SnackbarAction,
   Switch,
   Checkbox,
   Radio,
@@ -25,11 +27,11 @@ import {
   Tooltip,
 } from '@trikern/react'
 import {
-  SettingsIcon,
-  StarIcon,
-  TrashBin2Icon,
-  HeartIcon,
-} from '@solar-icons/react/linear'
+  Settings,
+  Star,
+  Bin2,
+  Heart,
+} from '@keyline-icons/react/fill'
 import type { Category } from './types'
 import { Preview, SectionLabel } from './types'
 
@@ -41,15 +43,17 @@ export const atoms: Category = {
     {
       slug: 'button',
       title: 'Button',
-      description: 'Primary action with primary, secondary, soft, ghost, outline and glass variants.',
+      description: 'MD3 tonal buttons — filled, filled-tonal, elevated, outlined, text, plus soft, ghost and glass. Monochrome, square.',
       Example: () => (
         <Preview>
           <SectionLabel>Variants</SectionLabel>
-          <Button variant="primary">Primary</Button>
-          <Button variant="secondary">Secondary</Button>
+          <Button variant="filled">Filled</Button>
+          <Button variant="filled-tonal">Tonal</Button>
+          <Button variant="elevated">Elevated</Button>
+          <Button variant="outlined">Outlined</Button>
+          <Button variant="text">Text</Button>
           <Button variant="soft">Soft</Button>
           <Button variant="ghost">Ghost</Button>
-          <Button variant="outline">Outline</Button>
           <Button variant="glass">Glass</Button>
           <SectionLabel className="mt-2">Sizes</SectionLabel>
           <Button size="sm">Small</Button>
@@ -59,7 +63,8 @@ export const atoms: Category = {
       ),
       usage: `import { Button } from '@trikern/react'
 
-<Button variant="primary" size="md">Primary</Button>
+<Button variant="filled" size="md">Filled</Button>
+<Button variant="outlined">Outlined</Button>
 <Button variant="glass">Glass</Button>`,
     },
     {
@@ -69,16 +74,16 @@ export const atoms: Category = {
       Example: () => (
         <Preview>
           <SectionLabel>Icon buttons</SectionLabel>
-          <IconButton variant="ghost" icon={SettingsIcon} label="Settings" />
-          <IconButton variant="soft" icon={StarIcon} label="Star" />
-          <IconButton variant="soft" icon={HeartIcon} label="Like" />
-          <IconButton variant="outline" icon={TrashBin2Icon} label="Delete" />
+          <IconButton variant="ghost" icon={Settings} label="Settings" />
+          <IconButton variant="soft" icon={Star} label="Star" />
+          <IconButton variant="soft" icon={Heart} label="Like" />
+          <IconButton variant="outline" icon={Bin2} label="Delete" />
         </Preview>
       ),
       usage: `import { IconButton } from '@trikern/react'
-import { SettingsIcon } from '@solar-icons/react/linear'
+import { Settings } from '@keyline-icons/react/fill'
 
-<IconButton variant="ghost" icon={SettingsIcon} label="Settings" />`,
+<IconButton variant="ghost" icon={Settings} label="Settings" />`,
     },
     {
       slug: 'badge',
@@ -212,6 +217,29 @@ import { SettingsIcon } from '@solar-icons/react/linear'
 
 <Progress value={42} />
 <CircularProgress value={78} />`,
+    },
+    {
+      slug: 'snackbar',
+      title: 'Snackbar',
+      description: 'A transient, bottom-anchored notification with an optional action (MD3 inverse-surface).',
+      Example: () => {
+        const [open, setOpen] = useState(true)
+        return (
+          <Preview>
+            <Button variant="soft" size="sm" onClick={() => setOpen(true)}>
+              Show snackbar
+            </Button>
+            <Snackbar open={open} onOpenChange={setOpen} action={<SnackbarAction onAction={() => setOpen(false)}>Undo</SnackbarAction>}>
+              Message saved
+            </Snackbar>
+          </Preview>
+        )
+      },
+      usage: `import { Snackbar, SnackbarAction } from '@trikern/react'
+
+<Snackbar open={open} onOpenChange={setOpen} action={<SnackbarAction onAction={...}>Undo</SnackbarAction>}>
+  Message saved
+</Snackbar>`,
     },
     {
       slug: 'switch',
@@ -358,7 +386,7 @@ import { SettingsIcon } from '@solar-icons/react/linear'
               <Button variant="soft" size="sm">Hover me</Button>
             </Tooltip>
             <Tooltip content="Delete permanently" side="bottom">
-              <IconButton variant="ghost" icon={TrashBin2Icon} label="Delete" />
+              <IconButton variant="ghost" icon={Bin2} label="Delete" />
             </Tooltip>
           </div>
         </Preview>

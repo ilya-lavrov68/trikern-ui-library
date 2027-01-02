@@ -5,64 +5,83 @@ import { Icon } from './Icon'
 import { Spinner } from './Spinner'
 
 /**
- * Button — large, generous touch targets with Trikern's micro-interactions.
- * Variants range from the matte-glass `soft` to solid `primary` and `destructive`.
+ * Button — Material 3 tonal buttons, monochrome.
+ *
+ * Variants follow MD3: Filled / FilledTonal / Elevated / Outlined / Text,
+ * plus Trikern's glass and destructive. Surfaces are monochrome tonal
+ * patches (no brand colour, no gradient). Buttons are deliberately square
+ * (small radius) with generous touch targets.
+ *
+ * Press feedback is colour-only — buttons never translate on :active.
  */
 const buttonVariants = cva(
   [
     'inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium',
     'rounded-[var(--tk-btn-radius)] px-[var(--tk-btn-padding-x)]',
-    'transition-[background-color,box-shadow,border-color,opacity] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+    'transition-[background-color,box-shadow,border-color,opacity] duration-[var(--duration-fast)] ease-[var(--ease-emphasized)]',
     'focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--tk-focus-ring)]',
     'disabled:pointer-events-none disabled:opacity-[0.45]',
-    'select-none [&_svg]:pointer-events-none',
+    'select-none [&_svg]:pointer-events-none [&_svg]:shrink-0',
   ],
   {
     variants: {
       variant: {
-        /** Solid brand blue. */
-        primary: [
-          'bg-[color:var(--tk-primary)] text-[color:var(--tk-primary-text)] shadow-[var(--tk-shadow-sm)]',
-          'hover:bg-[color:var(--tk-primary-hover)] active:bg-[color:var(--tk-primary-active)]',
+        /** MD3 Filled — solid inverse surface, highest emphasis. */
+        filled: [
+          'bg-[color:var(--tk-btn-filled-bg)] text-[color:var(--tk-btn-filled-text)] shadow-[var(--tk-shadow-sm)]',
+          'hover:bg-[color:var(--tk-btn-filled-hover)] active:bg-[color:var(--tk-btn-filled-hover)]',
         ],
-        /** Solid ink surface. */
-        secondary: [
-          'bg-[color:var(--tk-surface-raised)] text-[color:var(--tk-text-primary)] border border-[color:var(--tk-border-strong)] shadow-[var(--tk-shadow-xs)]',
-          'hover:bg-[color:var(--tk-surface-sunken)] active:bg-[color:var(--tk-surface-sunken)]',
+        /** MD3 FilledTonal — softer fill, secondary emphasis. */
+        'filled-tonal': [
+          'bg-[color:var(--tk-btn-tonal-bg)] text-[color:var(--tk-btn-tonal-text)]',
+          'hover:bg-[color:var(--tk-btn-tonal-hover)] active:bg-[color:var(--tk-btn-tonal-hover)]',
         ],
-        /** Solid brand blue, full-strength emphasis for single primary actions. */
-        solid: [
-          'bg-[color:var(--tk-primary)] text-[color:var(--tk-primary-text)] shadow-[var(--tk-shadow-md)]',
-          'hover:bg-[color:var(--tk-primary-hover)] active:bg-[color:var(--tk-primary-active)]',
+        /** MD3 Elevated — raised surface with shadow. */
+        elevated: [
+          'bg-[color:var(--tk-btn-elevated-bg)] text-[color:var(--tk-btn-elevated-text)] shadow-[var(--tk-shadow-xs)]',
+          'hover:bg-[color:var(--tk-btn-elevated-hover)] active:bg-[color:var(--tk-btn-elevated-hover)]',
         ],
-        /** Transparent, hover reveals a soft tint. */
+        /** MD3 Outlined — transparent with a clear border. */
+        outlined: [
+          'bg-transparent text-[color:var(--tk-btn-outlined-text)] border border-[color:var(--tk-btn-outlined-border)]',
+          'hover:bg-[color:var(--tk-btn-outlined-hover)] active:bg-[color:var(--tk-btn-outlined-hover)]',
+        ],
+        /** MD3 Text — transparent, text only. */
+        text: [
+          'bg-transparent text-[color:var(--tk-btn-text-text)]',
+          'hover:bg-[color:var(--tk-btn-text-hover)] active:bg-[color:var(--tk-btn-text-hover)]',
+        ],
+        /** Trikern ghost — transparent, subtle hover tint (keeps prior name). */
         ghost: [
-          'bg-transparent text-[color:var(--tk-text-primary)]',
-          'hover:bg-[color:var(--tk-primary-soft)] active:bg-[color:var(--tk-primary-soft)]',
+          'bg-transparent text-[color:var(--tk-btn-text-text)]',
+          'hover:bg-[color:var(--tk-btn-text-hover)] active:bg-[color:var(--tk-btn-text-hover)]',
         ],
-        /** Subtle tinted fill. */
+        /** Trikern soft — monochrome tinted fill (keeps prior name). */
         soft: [
-          'bg-[color:var(--tk-primary-soft)] text-[color:var(--tk-primary-soft-text)]',
-          'hover:bg-[color:var(--tk-primary-soft)]/70 active:bg-[color:var(--tk-primary-soft)]/60',
+          'bg-[color:var(--tk-btn-soft-bg)] text-[color:var(--tk-btn-soft-text)]',
+          'hover:bg-[color:var(--tk-btn-soft-hover)] active:bg-[color:var(--tk-btn-soft-hover)]',
         ],
-        /** Transparent with a clear border. */
-        outline: [
-          'bg-transparent text-[color:var(--tk-text-primary)] border border-[color:var(--tk-border-strong)]',
-          'hover:bg-[color:var(--tk-surface-raised)] active:bg-[color:var(--tk-surface-sunken)]',
-        ],
+        /** Deprecated alias — maps to outlined (back-compat). */
+        outline: 'bg-transparent text-[color:var(--tk-btn-outlined-text)] border border-[color:var(--tk-btn-outlined-border)] hover:bg-[color:var(--tk-btn-outlined-hover)] active:bg-[color:var(--tk-btn-outlined-hover)]',
+        /** Destructive — solid danger surface. */
         destructive: [
           'bg-[color:var(--tk-danger)] text-white shadow-[var(--tk-shadow-sm)]',
           'hover:bg-[color:var(--tk-danger-hover)] active:bg-[color:var(--tk-danger)]',
         ],
+        /** Destructive, transparent with danger border. */
         'outline-destructive': [
           'bg-transparent text-[color:var(--tk-danger)] border border-[color:var(--tk-danger)]',
           'hover:bg-[color:var(--tk-danger-soft)] active:bg-[color:var(--tk-danger-soft)]',
         ],
         /** Matte-glass surface for floating / overlaid actions. */
         glass: [
-          'tk-glass text-[color:var(--tk-text-primary)]',
+          'tk-glass text-[color:var(--tk-btn-glass-text)]',
           'hover:bg-[color:var(--tk-glass-bg-strong)] active:bg-[color:var(--tk-glass-bg-strong)]',
         ],
+        /** Deprecated aliases — map to MD3 variants (back-compat). */
+        primary: 'bg-[color:var(--tk-btn-filled-bg)] text-[color:var(--tk-btn-filled-text)] hover:bg-[color:var(--tk-btn-filled-hover)] active:bg-[color:var(--tk-btn-filled-hover)] shadow-[var(--tk-shadow-sm)]',
+        secondary: 'bg-[color:var(--tk-btn-elevated-bg)] text-[color:var(--tk-btn-elevated-text)] shadow-[var(--tk-shadow-xs)] hover:bg-[color:var(--tk-btn-elevated-hover)] active:bg-[color:var(--tk-btn-elevated-hover)]',
+        solid: 'bg-[color:var(--tk-btn-tonal-bg)] text-[color:var(--tk-btn-tonal-text)] hover:bg-[color:var(--tk-btn-tonal-hover)] active:bg-[color:var(--tk-btn-tonal-hover)]',
       },
       size: {
         sm: 'h-[var(--tk-btn-height-sm)] text-sm px-3',
@@ -72,7 +91,7 @@ const buttonVariants = cva(
       },
     },
     defaultVariants: {
-      variant: 'primary',
+      variant: 'filled',
       size: 'md',
     },
   },

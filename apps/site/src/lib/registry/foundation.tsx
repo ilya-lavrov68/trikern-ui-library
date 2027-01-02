@@ -1,5 +1,5 @@
 import { Logo, Icon, GlassPanel, Button } from '@trikern/react'
-import { SettingsIcon, StarIcon, BoxIcon } from '@solar-icons/react/linear'
+import { Settings, Star, Box } from '@keyline-icons/react/fill'
 import type { Category } from './types'
 import { Preview, SectionLabel } from './types'
 
@@ -24,7 +24,7 @@ export const foundation: Category = {
       usage: `import { Logo } from '@trikern/react'
 
 <Logo suffix />          {/* Trikern UI */}
-<Logo tone="brand" />     {/* blue mark */}
+<Logo tone="brand" />     {/* strong text tone */}
 <Logo variant="mark" />   {/* mark only */}`,
     },
     {
@@ -34,15 +34,15 @@ export const foundation: Category = {
       Example: () => (
         <Preview>
           <SectionLabel>Solar icons</SectionLabel>
-          <Icon icon={SettingsIcon} size={20} label="Settings" />
-          <Icon icon={StarIcon} size={24} label="Star" />
-          <Icon icon={BoxIcon} size={28} label="Box" />
+          <Icon icon={Settings} size={20} label="Settings" />
+          <Icon icon={Star} size={24} label="Star" />
+          <Icon icon={Box} size={28} label="Box" />
         </Preview>
       ),
       usage: `import { Icon } from '@trikern/react'
-import { SettingsIcon, StarIcon } from '@solar-icons/react/linear'
+import { Settings, Star } from '@keyline-icons/react/fill'
 
-<Icon icon={SettingsIcon} size={20} label="Settings" />`,
+<Icon icon={Settings} size={20} label="Settings" />`,
     },
     {
       slug: 'glass-panel',

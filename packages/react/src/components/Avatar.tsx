@@ -29,7 +29,8 @@ const avatarVariants = cva(
         'rounded-square': 'rounded-[var(--radius-lg)]',
       },
       ring: {
-        true: 'ring-2 ring-[color:var(--tk-border-strong)]',
+        /** Tonal ring (no border): a slightly stronger surface step. */
+        true: 'ring-2 ring-[color:var(--tk-surface-container-high)]',
         false: '',
       },
     },

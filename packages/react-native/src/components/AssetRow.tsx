@@ -23,9 +23,9 @@ export function AssetRow({ icon, name, symbol, amount, change, style }: AssetRow
   const changeColor = positive ? c.success : c.danger
 
   return (
-    <View style={[styles.base, { backgroundColor: c.surfaceSunken, borderColor: c.border }, style]}>
+    <View style={[styles.base, { backgroundColor: c.surfaceContainerLow }, style]}>
       {icon && (
-        <View style={[styles.icon, { backgroundColor: c.surface, borderColor: c.border }]}>
+        <View style={[styles.icon, { backgroundColor: c.surfaceContainerHigh }]}>
           {icon}
         </View>
       )}
@@ -53,7 +53,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.spacing.md,
     paddingVertical: tokens.spacing.sm,
     borderRadius: tokens.radii.lg,
-    borderWidth: 1,
   },
   icon: {
     width: 36,
@@ -61,7 +60,6 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
   },
   nameWrap: {
     flex: 1,

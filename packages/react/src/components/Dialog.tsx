@@ -18,9 +18,9 @@ const overlayVariant = cva(
 const contentVariant = cva(
   [
     'z-[var(--tk-z-modal)] w-full rounded-[var(--tk-overlay-radius)]',
-    'bg-[color:var(--tk-overlay-bg)] border border-[color:var(--tk-overlay-border)]',
+    'bg-[color:var(--tk-overlay-bg)]',
     'shadow-[var(--tk-shadow-xl)]',
-    'data-[state=open]:animate-[tk-menu-in_var(--duration-base)_var(--ease-out)]',
+    'data-[state=open]:animate-[tk-menu-in_var(--duration-base)_var(--ease-emphasized)]',
     'data-[state=closed]:animate-[tk-menu-out_var(--duration-fast)_var(--ease-in-out)]',
     'focus:outline-none',
   ],
@@ -28,7 +28,8 @@ const contentVariant = cva(
     variants: {
       variant: {
         glass: 'tk-glass',
-        solid: '',
+        // Solid: a tonal surface (no glass tint), per the no-border/monochrome rule.
+        solid: 'bg-[color:var(--tk-overlay-bg-solid)]',
       },
       size: {
         sm: 'max-w-sm',

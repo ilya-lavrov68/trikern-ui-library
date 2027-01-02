@@ -19,7 +19,7 @@ export const Skeleton = React.forwardRef<HTMLDivElement, SkeletonProps>(
       aria-label="Loading"
       className={cn(
         'animate-[tk-shimmer_1.6s_ease-in-out_infinite] rounded-[var(--radius-sm)]',
-        'bg-gradient-to-r from-[color:var(--tk-border)] via-[color:var(--tk-border-strong)]/40 to-[color:var(--tk-border)]',
+        'bg-gradient-to-r from-[color:var(--tk-surface-container-high)] via-[color:var(--tk-surface-container-highest)]/60 to-[color:var(--tk-surface-container-high)]',
         '[background-size:200%_100%]',
         circle ? 'aspect-square rounded-full' : 'h-4 w-full',
         className,

@@ -31,8 +31,8 @@ export const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
           aria-label={(props['aria-label'] as string) ?? undefined}
           style={
             {
-              backgroundImage: `linear-gradient(to right, var(--tk-primary) 0%, var(--tk-primary) ${pct}%, var(--tk-surface-sunken) ${pct}%, var(--tk-surface-sunken) 100%)`,
-              accentColor: 'var(--tk-primary)',
+              backgroundImage: `linear-gradient(to right, var(--tk-text-primary) 0%, var(--tk-text-primary) ${pct}%, var(--tk-surface-container-high) ${pct}%, var(--tk-surface-container-high) 100%)`,
+              accentColor: 'var(--tk-text-primary)',
             } as React.CSSProperties
           }
           {...props}

@@ -1,59 +1,57 @@
 import { Link } from 'react-router-dom'
 import {
   Container,
-  Bento,
-  BentoCell,
-  CTA,
   GlassPanel,
   ButtonLink,
   buttonVariants,
   Badge,
   ButtonGroup,
   Logo,
-  Gradient,
-  BigNumber,
+  Card,
+  CardBody,
+  CardHeader,
+  CardTitle,
 } from '@trikern/react'
 import {
-  BoxIcon,
-  LayersIcon,
-  SunIcon,
-  StarIcon,
-  CropIcon,
-  CodeIcon,
-  ArrowRightIcon,
-  ArrowLeftIcon,
-} from '@solar-icons/react/linear'
+  Box,
+  Layers,
+  Sun,
+  Star,
+  Crop,
+  Code,
+  ArrowRight,
+} from '@keyline-icons/react/fill'
 
 const features = [
   {
     title: 'Matte glass',
     description: 'Every surface pairs backdrop blur with a mandatory grain texture — frosted, never glossy.',
-    icon: BoxIcon,
+    icon: Box,
   },
   {
     title: 'Web + React Native',
     description: 'One shared token system powers both packages, so the look is identical on every platform.',
-    icon: LayersIcon,
+    icon: Layers,
   },
   {
     title: 'Light & dark',
     description: 'A full light and dark theme pair driven by the same semantic tokens.',
-    icon: SunIcon,
+    icon: Sun,
   },
   {
     title: 'Accessible',
     description: 'WCAG 2.2 AA contrast, keyboard-first interactions and visible focus rings throughout.',
-    icon: StarIcon,
+    icon: Star,
   },
   {
     title: 'Generous shapes',
     description: 'Large, rounded surfaces and big touch targets — a calm, breathing layout.',
-    icon: CropIcon,
+    icon: Crop,
   },
   {
     title: 'Typed & tree-shakeable',
     description: 'TypeScript throughout. Per-component imports keep your bundle small.',
-    icon: CodeIcon,
+    icon: Code,
   },
 ]
 
@@ -98,8 +96,9 @@ export function Landing() {
           </div>
         </div>
 
-        {/* Hero showcase — a glass surface over the vibrant ambient backdrop
-            so the blur + noise are actually visible, not a flat rectangle. */}
+        {/* Hero showcase — a glass surface over the ambient backdrop so the
+            blur + noise are actually visible, not a flat rectangle.
+            Tonal cards (monochrome), no coloured gradient blocks. */}
         <div className="mt-14">
           <GlassPanel
             strength="strong"
@@ -108,21 +107,21 @@ export function Landing() {
             className="overflow-hidden p-0"
           >
             <div className="grid grid-cols-1 md:grid-cols-3">
-              <Gradient name="brand" className="flex flex-col justify-between p-8">
-                <span className="text-sm font-semibold text-white/90">Brand gradient</span>
-                <BigNumber value="98.2" suffix="%" label="Coverage" size="md" tone="onGradient" />
-              </Gradient>
-              <Gradient name="teal" className="flex flex-col justify-between p-8">
-                <span className="text-sm font-semibold text-white/90">Glass surface</span>
-                <div className="flex items-center gap-3 text-white/90">
+              <Card className="flex flex-col justify-between p-8">
+                <span className="text-sm font-semibold text-[color:var(--tk-text-secondary)]">Surface</span>
+                <div className="flex items-center gap-3">
                   <Badge variant="soft">Soft</Badge>
                   <Badge variant="glass">Glass</Badge>
                 </div>
-              </Gradient>
-              <Gradient name="pastel" className="flex flex-col justify-between p-8">
-                <span className="text-sm font-semibold text-white/90">Metrics</span>
-                <BigNumber value="12.4k" label="Components" size="md" tone="onGradient" />
-              </Gradient>
+              </Card>
+              <Card className="flex flex-col justify-between p-8">
+                <span className="text-sm font-semibold text-[color:var(--tk-text-secondary)]">Material</span>
+                <span className="text-2xl font-bold text-[color:var(--tk-text-primary)]">Matte</span>
+              </Card>
+              <Card className="flex flex-col justify-between p-8">
+                <span className="text-sm font-semibold text-[color:var(--tk-text-secondary)]">Metrics</span>
+                <span className="text-2xl font-bold text-[color:var(--tk-text-primary)]">12.4k</span>
+              </Card>
             </div>
           </GlassPanel>
         </div>
@@ -137,26 +136,29 @@ export function Landing() {
           </h2>
           <p className="mt-4 text-[color:var(--tk-text-secondary)]">
             Trikern UI is a component library, not a framework. It gives you a set of ready-made,
-            accessible building blocks — buttons, cards, overlays, wallets, AI chat — that share one
-            design system. Install the package, import the stylesheet, and compose your screens from
-            the primitives.
+            accessible building blocks — buttons, cards, overlays and inputs — that share one design
+            system. Install the package, import the stylesheet, and compose your screens from the
+            primitives.
           </p>
         </div>
 
-        <div className="mt-10">
-          <Bento cols={3}>
-            {features.map((f) => {
-              const Icon = f.icon
-              return (
-                <BentoCell
-                  key={f.title}
-                  title={f.title}
-                  description={f.description}
-                  icon={<Icon size={20} />}
-                />
-              )
-            })}
-          </Bento>
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((f) => {
+            const Icon = f.icon
+            return (
+              <Card key={f.title} className="w-full">
+                <CardHeader>
+                  <div className="flex items-center gap-2">
+                    <Icon size={20} className="text-[color:var(--tk-text-secondary)]" />
+                    <CardTitle>{f.title}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardBody>
+                  <p className="text-sm text-[color:var(--tk-text-secondary)]">{f.description}</p>
+                </CardBody>
+              </Card>
+            )
+          })}
         </div>
       </Container>
 
@@ -192,9 +194,9 @@ export function Landing() {
 
           <GlassPanel strength="soft" radius="lg" elevation="md" className="p-6">
             <div className="flex items-center gap-2">
-              <Gradient name="brand" className="flex h-7 w-7 items-center justify-center rounded-lg">
-                <LayersIcon size={16} className="text-white" />
-              </Gradient>
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[color:var(--tk-surface-container-highest)]">
+                <Layers size={16} className="text-[color:var(--tk-text-primary)]" />
+              </div>
               <h3 className="font-display text-lg font-semibold">@trikern/react-native</h3>
             </div>
             <p className="mt-2 text-sm text-[color:var(--tk-text-secondary)]">
@@ -218,26 +220,19 @@ export function Landing() {
 
       {/* CTA */}
       <Container size="lg" className="mt-20">
-        <CTA
-          variant="glass"
-          title="Start building"
-          description="Browse the components, copy a snippet and drop it into your app."
-          primaryAction={
+        <GlassPanel strength="strong" radius="xl" elevation="glass" className="flex flex-col items-center gap-4 p-10 text-center">
+          <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            Start building
+          </h2>
+          <p className="max-w-xl text-[color:var(--tk-text-secondary)]">
+            Browse the components, copy a snippet and drop it into your app.
+          </p>
+          <div className="mt-2">
             <Link to="/docs" className={buttonVariants({ variant: 'primary', size: 'md' })}>
-              Open documentation <ArrowRightIcon size={16} />
+              Open documentation <ArrowRight size={16} />
             </Link>
-          }
-          secondaryAction={
-            <ButtonLink
-              variant="ghost"
-              href="https://github.com/ilya-lavrov68/trikern-ui-library"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <ArrowLeftIcon size={16} className="rotate-180" /> GitHub
-            </ButtonLink>
-          }
-        />
+          </div>
+        </GlassPanel>
       </Container>
 
       {/* Footer */}

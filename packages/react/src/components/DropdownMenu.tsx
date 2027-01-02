@@ -12,7 +12,7 @@ import { cn } from '../utils/cn'
 const menuContentVariants = cva(
   [
     'z-[var(--tk-z-dropdown)] min-w-[10rem] overflow-hidden rounded-[var(--tk-overlay-radius)]',
-    'bg-[color:var(--tk-overlay-bg)] border border-[color:var(--tk-overlay-border)]',
+    'bg-[color:var(--tk-overlay-bg)]',
     'shadow-[var(--tk-shadow-lg)]',
     'data-[state=open]:animate-[tk-menu-in_var(--duration-base)_var(--ease-out)]',
     'data-[state=closed]:animate-[tk-menu-out_var(--duration-fast)_var(--ease-in-out)]',
@@ -21,7 +21,7 @@ const menuContentVariants = cva(
     variants: {
       variant: {
         glass: 'tk-glass',
-        solid: '',
+        solid: 'bg-[color:var(--tk-surface-raised)]',
       },
     },
     defaultVariants: { variant: 'glass' },
@@ -103,7 +103,7 @@ export const DropdownMenuItem = React.forwardRef<
     className={cn(
       'relative flex cursor-pointer select-none items-center gap-2 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-sm text-[color:var(--tk-text-primary)]',
       'transition-colors duration-[var(--duration-fast)] ease-[var(--ease-out)]',
-      'focus:bg-[color:var(--tk-primary-soft)] focus:text-[color:var(--tk-primary-soft-text)]',
+      'focus:bg-[color:var(--tk-surface-container-highest)]',
       'data-[disabled]:pointer-events-none data-[disabled]:opacity-[0.45]',
       inset && 'pl-8',
       className,
@@ -131,7 +131,7 @@ export const DropdownMenuSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <MenuPrimitive.Separator
     ref={ref}
-    className={cn('-mx-1.5 my-1 h-px bg-[color:var(--tk-border)]', className)}
+    className={cn('-mx-1.5 my-1 h-px bg-[color:var(--tk-surface-container-high)]', className)}
     {...props}
   />
 ))

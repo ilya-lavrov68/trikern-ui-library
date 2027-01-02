@@ -10,15 +10,15 @@ import { cn } from '../utils/cn'
 const checkboxVariants = cva(
   [
     'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[var(--radius-sm)]',
-    'border-2 transition-[color,background-color,border-color] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+    'transition-[color,background-color] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
     'focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--tk-focus-ring)]',
     'disabled:pointer-events-none disabled:opacity-[0.45]',
   ],
   {
     variants: {
       state: {
-        checked: 'border-[color:var(--tk-primary)] bg-[color:var(--tk-primary)] text-white',
-        unchecked: 'border-[color:var(--tk-border-strong)] bg-transparent text-transparent',
+        checked: 'bg-[color:var(--tk-text-primary)] text-[color:var(--tk-surface-inverse)]',
+        unchecked: 'bg-[color:var(--tk-surface-container-high)] text-transparent',
       },
     },
     defaultVariants: { state: 'unchecked' },

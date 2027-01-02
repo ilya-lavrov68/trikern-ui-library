@@ -10,13 +10,14 @@ import { cn } from '../utils/cn'
 
 const accordionItemVariants = cva(
   [
-    'rounded-[var(--radius-lg)] border bg-[color:var(--tk-card-bg)]',
+    'rounded-[var(--radius-lg)] bg-[color:var(--tk-surface-container-high)]',
     'overflow-hidden transition-colors duration-[var(--duration-fast)]',
   ],
   {
     variants: {
       variant: {
-        default: 'border-[color:var(--tk-card-border)] shadow-[var(--tk-shadow-xs)]',
+        default: 'shadow-[var(--tk-shadow-xs)]',
+        sunken: 'bg-[color:var(--tk-surface-container-low)]',
         glass: 'tk-glass',
       },
     },
@@ -68,7 +69,7 @@ export const AccordionTrigger = React.forwardRef<
     ref={ref}
     className={cn(
       'flex items-center justify-between gap-3 rounded-[var(--radius-md)] p-1 text-left font-medium text-[color:var(--tk-text-primary)]',
-      'transition-colors hover:text-[color:var(--tk-primary)]',
+      'transition-colors hover:text-[color:var(--tk-text-primary)]',
       'focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--tk-focus-ring)]',
       className,
     )}

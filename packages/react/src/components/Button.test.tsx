@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { Button, ButtonLink, IconButton } from '@trikern/react'
-import { SettingsIcon } from '@solar-icons/react/linear'
+import { Settings } from '@keyline-icons/react/fill'
 
 describe('Button', () => {
   it('renders its children', () => {
@@ -9,10 +9,10 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument()
   })
 
-  it('applies the primary variant by default', () => {
+  it('applies the filled variant by default', () => {
     const { container } = render(<Button>Save</Button>)
     expect(container.querySelector('button')).toHaveClass(
-      'bg-[color:var(--tk-primary)]',
+      'bg-[color:var(--tk-btn-filled-bg)]',
     )
   })
 
@@ -43,8 +43,8 @@ describe('Button', () => {
 
   it('does not jump on press — no translate transform on any variant', () => {
     const variants = [
-      'primary', 'secondary', 'solid', 'ghost', 'soft',
-      'outline', 'destructive', 'outline-destructive', 'glass',
+      'filled', 'filled-tonal', 'elevated', 'outlined', 'text',
+      'ghost', 'soft', 'outline', 'destructive', 'outline-destructive', 'glass',
     ] as const
     const { container } = render(
       <>
@@ -66,22 +66,22 @@ describe('ButtonLink', () => {
     const { container } = render(<ButtonLink href="/x">Docs</ButtonLink>)
     const a = container.querySelector('a')
     expect(a).toHaveAttribute('href', '/x')
-    expect(a).toHaveClass('bg-[color:var(--tk-primary)]')
+    expect(a).toHaveClass('bg-[color:var(--tk-btn-filled-bg)]')
   })
 })
 
 describe('IconButton', () => {
   it('renders an accessible label', () => {
-    render(<IconButton icon={SettingsIcon} label="Settings" />)
+    render(<IconButton icon={Settings} label="Settings" />)
     expect(screen.getByRole('button', { name: 'Settings' })).toBeInTheDocument()
   })
 
   it('does not jump on press — no translate transform on any variant', () => {
-    const variants = ['ghost', 'soft', 'outline', 'glass', 'destructive'] as const
+    const variants = ['ghost', 'soft', 'outline', 'filled-tonal', 'glass', 'destructive'] as const
     const { container } = render(
       <>
         {variants.map((v) => (
-          <IconButton key={v} variant={v} icon={SettingsIcon} label={v} />
+          <IconButton key={v} variant={v} icon={Settings} label={v} />
         ))}
       </>,
     )

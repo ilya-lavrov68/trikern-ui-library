@@ -30,9 +30,9 @@ export function AgentThinking({ label = 'Thinking…' }: { label?: string }) {
   return (
     <View style={styles.thinkingRow}>
       <View style={styles.thinkingDots}>
-        <View style={[styles.dot, { backgroundColor: c.primary }]} />
-        <View style={[styles.dot, { backgroundColor: c.primary }]} />
-        <View style={[styles.dot, { backgroundColor: c.primary }]} />
+        <View style={[styles.dot, { backgroundColor: c.textPrimary }]} />
+        <View style={[styles.dot, { backgroundColor: c.textPrimary }]} />
+        <View style={[styles.dot, { backgroundColor: c.textPrimary }]} />
       </View>
       <Text style={[styles.thinkingLabel, { color: c.textSecondary }]}>{label}</Text>
     </View>
@@ -50,14 +50,14 @@ export function AgentCard({
 }: AgentCardProps) {
   const c = useColors()
   return (
-    <View style={[styles.card, { borderColor: c.border, borderRadius: tokens.radii['2xl'] }, style]}>
+    <View style={[styles.card, { borderRadius: tokens.radii['2xl'] }, style]}>
       <LinearGradient colors={gradients[gradientName]} angle={135} style={styles.header}>
         <View style={styles.headerInner}>
           <Text style={styles.headerLabel}>{header ?? 'User Query'}</Text>
           {headerTrailing ? <Text style={styles.headerTrailing}>{headerTrailing}</Text> : null}
         </View>
       </LinearGradient>
-      <View style={[styles.body, { backgroundColor: c.surfaceRaised }]}>
+      <View style={[styles.body, { backgroundColor: c.surfaceContainerLowest }]}>
         {thinking ? <AgentThinking label={thinkingLabel} /> : null}
         {children}
       </View>
@@ -67,7 +67,6 @@ export function AgentCard({
 
 const styles = StyleSheet.create({
   card: {
-    borderWidth: 1,
     overflow: 'hidden',
     shadowColor: '#000',
     shadowOpacity: 0.1,

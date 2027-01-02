@@ -31,8 +31,7 @@ export function PromoCard({ media, title, description, action, layout = 'row', t
       style={[
         styles.base,
         {
-          backgroundColor: tone === 'glass' ? c.glass : c.surfaceRaised,
-          borderColor: c.border,
+          backgroundColor: tone === 'glass' ? c.glass : c.surfaceContainerHighest,
           borderRadius: tokens.radii['2xl'],
         },
         layout === 'column' ? styles.column : styles.row,
@@ -60,7 +59,6 @@ export function PromoCard({ media, title, description, action, layout = 'row', t
 
 const styles = StyleSheet.create({
   base: {
-    borderWidth: 1,
     overflow: 'hidden',
     shadowColor: '#000',
     shadowOpacity: 0.06,

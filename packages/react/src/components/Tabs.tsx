@@ -10,13 +10,13 @@ import { cn } from '../utils/cn'
 const tabsListVariants = cva(
   [
     'inline-flex items-center gap-0.5 rounded-[var(--radius-lg)] p-1',
-    'bg-[color:var(--tk-surface-sunken)] border border-[color:var(--tk-border)]',
+    'bg-[color:var(--tk-surface-container-high)]',
   ],
   {
     variants: {
       variant: {
         pill: '',
-        line: 'bg-transparent border-transparent p-0 gap-1',
+        line: 'bg-transparent p-0 gap-1',
       },
     },
     defaultVariants: { variant: 'pill' },

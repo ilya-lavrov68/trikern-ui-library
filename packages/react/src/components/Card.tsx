@@ -4,32 +4,37 @@ import { cn } from '../utils/cn'
 
 /**
  * Card — the Trikern surface container for grouping content.
- * Variants cover the reference-driven looks: matte glass, elevated,
- * bordered, interactive, and content-specific (stat, wallet, blog, integration).
+ *
+ * The reference has NO borders/rims: elements are separated by tone
+ * (MD3 surface-container steps), not by hairlines. Card variants use
+ * tonal surfaces + shadow; glass stays a separate theme (blur + noise,
+ * no rim, no highlight).
  */
 const cardVariants = cva(
   [
     'relative flex flex-col rounded-[var(--tk-card-radius)]',
-    'transition-[transform,box-shadow,background-color,border-color] duration-[var(--duration-base)] ease-[var(--ease-out)]',
+    'transition-[transform,box-shadow,background-color] duration-[var(--duration-base)] ease-[var(--ease-out)]',
   ],
   {
     variants: {
       variant: {
-        /** Solid raised surface with a subtle border. */
+        /** Strongest tonal step — primary grouping surface. */
         elevated:
-          'bg-[color:var(--tk-card-bg)] border border-[color:var(--tk-card-border)] shadow-[var(--tk-shadow-md)]',
-        /** Bordered, no shadow. */
-        bordered: 'bg-[color:var(--tk-card-bg)] border border-[color:var(--tk-card-border)]',
-        /** Matte glass surface. */
+          'bg-[color:var(--tk-surface-container-highest)] shadow-[var(--tk-shadow-md)]',
+        /** Mid tonal step. */
+        raised: 'bg-[color:var(--tk-surface-container-high)] shadow-[var(--tk-shadow-xs)]',
+        /** Low tonal step, inset feel. */
+        sunken: 'bg-[color:var(--tk-surface-container-low)]',
+        /** Lowest tonal step — near the page surface. */
+        low: 'bg-[color:var(--tk-surface-container-lowest)]',
+        /** Matte glass surface (separate theme — blur + noise, no rim). */
         glass: 'tk-glass',
         /** Glass that responds to hover for link-like cards. */
         'glass-interactive':
           'tk-glass hover:-translate-y-0.5 hover:shadow-[var(--tk-shadow-lg)] cursor-pointer',
         /** Solid surface that lifts on hover. */
         interactive:
-          'bg-[color:var(--tk-card-bg)] border border-[color:var(--tk-card-border)] shadow-[var(--tk-shadow-sm)] hover:-translate-y-0.5 hover:shadow-[var(--tk-shadow-lg)] cursor-pointer',
-        /** Sunken inset surface. */
-        sunken: 'bg-[color:var(--tk-surface-sunken)] border border-[color:var(--tk-card-border)]',
+          'bg-[color:var(--tk-surface-container-highest)] shadow-[var(--tk-shadow-sm)] hover:-translate-y-0.5 hover:shadow-[var(--tk-shadow-lg)] cursor-pointer',
       },
       padding: {
         none: 'p-0',

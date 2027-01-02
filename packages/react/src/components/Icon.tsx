@@ -2,21 +2,22 @@ import * as React from 'react'
 import { cn } from '../utils/cn'
 
 /**
- * Solar Icons wrapper.
+ * Icon — Keyline Icons wrapper.
  *
- * Solar ships three families we use:
- *   - `linear`      — the default for regular UI
- *   - `bold-duotone`— for special menus and accents
- *   - `line-duotone`— for special menus and accents
+ * Uses the `fill` style (solid, monochrome), ideal for the dark-minimal
+ * monochrome surface theme. Icons are imported from their per-icon path so
+ * only the used icon is bundled (tree-shaking friendly):
  *
- * Icons are imported per-icon from the subpath exports so consumers only
- * bundle what they use (tree-shaking friendly).
+ *   import { Home } from '@keyline-icons/react/fill'
+ *   <Icon icon={Home} size={20} label="Home" />
+ *
+ * Keyline icons take the colour of the surrounding text via `currentColor`.
  */
 
-export type IconStyle = 'linear' | 'bold-duotone' | 'line-duotone'
+export type IconStyle = 'fill' | 'stroke' | 'two-tone' | 'duotone'
 
 export interface IconProps extends React.SVGProps<SVGSVGElement> {
-  /** The Solar icon component to render. */
+  /** The Keyline icon component to render. */
   icon: React.ComponentType<React.SVGProps<SVGSVGElement>>
   /** Visual size in px (or a Tailwind class via `className`). Defaults to 20. */
   size?: number
@@ -24,10 +25,10 @@ export interface IconProps extends React.SVGProps<SVGSVGElement> {
   label?: string
 }
 
-export function Icon({ icon: SolarIcon, size = 20, label, className, ...props }: IconProps) {
+export function Icon({ icon: KeylineIcon, size = 20, label, className, ...props }: IconProps) {
   const decorative = !label
   return (
-    <SolarIcon
+    <KeylineIcon
       width={size}
       height={size}
       aria-hidden={decorative || undefined}

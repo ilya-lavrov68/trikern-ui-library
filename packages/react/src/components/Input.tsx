@@ -8,10 +8,10 @@ import { cn } from '../utils/cn'
  */
 const inputVariants = cva(
   [
-    'w-full rounded-[var(--tk-input-radius)] border bg-[color:var(--tk-input-bg)]',
+    'w-full rounded-[var(--tk-input-radius)] bg-[color:var(--tk-surface-container-high)]',
     'text-[0.9375rem] text-[color:var(--tk-text-primary)] placeholder:text-[color:var(--tk-text-tertiary)]',
-    'transition-[border-color,box-shadow,background-color] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
-    'focus-visible:outline-none focus-visible:border-[color:var(--tk-input-border-focus)] focus-visible:shadow-[0_0_0_3px_var(--tk-input-ring)]',
+    'transition-[box-shadow,background-color] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+    'focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--tk-input-ring)]',
     'disabled:cursor-not-allowed disabled:opacity-[0.45]',
   ],
   {
@@ -22,9 +22,9 @@ const inputVariants = cva(
         lg: 'h-[var(--tk-btn-height-lg)] px-5 text-base',
       },
       state: {
-        default: 'border-[color:var(--tk-input-border)] hover:border-[color:var(--tk-input-border-hover)]',
-        error: 'border-[color:var(--tk-danger)] focus-visible:border-[color:var(--tk-danger)] focus-visible:shadow-[0_0_0_3px_rgb(229_72_77_/_0.3)]',
-        success: 'border-[color:var(--tk-success)]',
+        default: 'bg-[color:var(--tk-surface-container-high)] hover:bg-[color:var(--tk-surface-container-highest)]',
+        error: 'bg-[color:var(--tk-surface-container-highest)] focus-visible:shadow-[0_0_0_3px_rgb(229_72_77_/_0.3)]',
+        success: 'bg-[color:var(--tk-surface-container-highest)]',
       },
     },
     defaultVariants: {
@@ -59,14 +59,13 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <div
         className={cn(
           'inline-flex w-full items-center overflow-hidden rounded-[var(--tk-input-radius)]',
-          'border bg-[color:var(--tk-input-bg)]',
-          'transition-[border-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
-          'focus-within:border-[color:var(--tk-input-border-focus)] focus-within:shadow-[0_0_0_3px_var(--tk-input-ring)]',
+          'transition-[box-shadow,background-color] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+          'focus-within:shadow-[0_0_0_3px_var(--tk-input-ring)]',
           state === 'default'
-            ? 'border-[color:var(--tk-input-border)] hover:border-[color:var(--tk-input-border-hover)]'
+            ? 'bg-[color:var(--tk-surface-container-high)] hover:bg-[color:var(--tk-surface-container-highest)]'
             : state === 'error'
-              ? 'border-[color:var(--tk-danger)] focus-within:border-[color:var(--tk-danger)] focus-within:shadow-[0_0_0_3px_rgb(229_72_77_/_0.3)]'
-              : 'border-[color:var(--tk-success)]',
+              ? 'bg-[color:var(--tk-surface-container-highest)] focus-within:shadow-[0_0_0_3px_rgb(229_72_77_/_0.3)]'
+              : 'bg-[color:var(--tk-surface-container-highest)]',
           size === 'sm' && 'h-9',
           size === 'md' && 'h-[var(--tk-input-height)]',
           size === 'lg' && 'h-[var(--tk-btn-height-lg)]',
@@ -119,16 +118,16 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     <textarea
       ref={ref}
       className={cn(
-        'w-full resize-y rounded-[var(--tk-input-radius)] border bg-[color:var(--tk-input-bg)]',
+        'w-full resize-y rounded-[var(--tk-input-radius)] bg-[color:var(--tk-surface-container-high)]',
         'text-[color:var(--tk-text-primary)] placeholder:text-[color:var(--tk-text-tertiary)]',
-        'transition-[border-color,box-shadow,background-color] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
-        'focus-visible:outline-none focus-visible:border-[color:var(--tk-input-border-focus)] focus-visible:shadow-[0_0_0_3px_var(--tk-input-ring)]',
+        'transition-[box-shadow,background-color] duration-[var(--duration-fast)] ease-[var(--ease-out)]',
+        'focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--tk-input-ring)]',
         'disabled:cursor-not-allowed disabled:opacity-[0.45]',
         state === 'default'
-          ? 'border-[color:var(--tk-input-border)] hover:border-[color:var(--tk-input-border-hover)]'
+          ? 'bg-[color:var(--tk-surface-container-high)] hover:bg-[color:var(--tk-surface-container-highest)]'
           : state === 'error'
-            ? 'border-[color:var(--tk-danger)] focus-visible:border-[color:var(--tk-danger)] focus-visible:shadow-[0_0_0_3px_rgb(229_72_77_/_0.3)]'
-            : 'border-[color:var(--tk-success)]',
+            ? 'bg-[color:var(--tk-surface-container-highest)] focus-visible:shadow-[0_0_0_3px_rgb(229_72_77_/_0.3)]'
+            : 'bg-[color:var(--tk-surface-container-highest)]',
         textareaSize[size],
         className,
       )}

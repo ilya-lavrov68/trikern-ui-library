@@ -38,7 +38,7 @@ export function GradientCard({
 }: GradientCardProps) {
   const c = useColors()
   return (
-    <View style={[styles.base, { borderColor: c.border }, style]}>
+    <View style={[styles.base, style]}>
       <LinearGradient colors={gradients[name]} angle={dirAngle[direction]} style={styles.fill}>
         {overlay === 'glass' ? <View style={[styles.fill, styles.glass]} pointerEvents="none" /> : null}
         {children}
@@ -50,7 +50,6 @@ export function GradientCard({
 const styles = StyleSheet.create({
   base: {
     borderRadius: tokens.radii['2xl'],
-    borderWidth: 1,
     shadowColor: '#000',
     shadowOpacity: 0.12,
     shadowRadius: 16,

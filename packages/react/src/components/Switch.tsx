@@ -12,8 +12,9 @@ const switchVariants = cva(
     'transition-colors duration-[var(--duration-base)] ease-[var(--ease-out)]',
     'focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--tk-focus-ring)]',
     'disabled:pointer-events-none disabled:opacity-[0.45]',
-    'data-[state=checked]:bg-[color:var(--tk-primary)]',
-    'data-[state=unchecked]:bg-[color:var(--tk-surface-sunken)] data-[state=unchecked]:border data-[state=unchecked]:border-[color:var(--tk-border)]',
+    // Monochrome: checked = inverse surface, unchecked = tonal container (no border).
+    'data-[state=checked]:bg-[color:var(--tk-surface-inverse)]',
+    'data-[state=unchecked]:bg-[color:var(--tk-surface-container-high)]',
   ],
   {
     variants: {
@@ -61,7 +62,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
         >
           <span
             className={cn(
-              'ml-0.5 inline-flex items-center justify-center rounded-full bg-white shadow-sm transition-transform duration-[var(--duration-base)] ease-[var(--ease-spring)]',
+              'ml-0.5 inline-flex items-center justify-center rounded-full bg-[color:var(--tk-surface-raised)] shadow-sm transition-transform duration-[var(--duration-base)] ease-[var(--ease-spring)]',
               thumbConfig[size ?? 'md'],
             )}
           />

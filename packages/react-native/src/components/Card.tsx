@@ -4,11 +4,13 @@ import { tokens } from '@trikern/tokens'
 import { useColors } from '../theme'
 
 /**
- * Card — a raised surface with optional glass variant.
+ * Card — a surface container. The reference has NO borders/rims: elements
+ * are separated by tone (surface-container steps), not hairlines. Glass
+ * stays a separate theme (blur + noise, no rim).
  */
 export interface CardProps {
   children?: React.ReactNode
-  variant?: 'elevated' | 'glass' | 'sunken'
+  variant?: 'elevated' | 'raised' | 'sunken' | 'glass'
   style?: ViewStyle
   padding?: keyof typeof padPreset
 }
@@ -23,15 +25,21 @@ const padPreset = {
 export function Card({ children, variant = 'elevated', style, padding = 'md' }: CardProps) {
   const c = useColors()
   const bg =
-    variant === 'glass' ? c.glass : variant === 'sunken' ? c.surfaceSunken : c.surfaceRaised
+    variant === 'glass'
+      ? c.glass
+      : variant === 'sunken'
+        ? c.surfaceContainerLow
+        : variant === 'raised'
+          ? c.surfaceContainerHigh
+          : c.surfaceContainerHighest
 
   return (
     <View
       style={[
         styles.base,
+        variant === 'glass' && { borderWidth: 0 },
         {
           backgroundColor: bg,
-          borderColor: c.border,
           borderRadius: tokens.radii['2xl'],
           padding: padPreset[padding],
         },
@@ -45,8 +53,7 @@ export function Card({ children, variant = 'elevated', style, padding = 'md' }: 
 
 const styles = StyleSheet.create({
   base: {
-    borderWidth: 1,
-    // soft elevation shadow
+    // soft elevation shadow (tonal separation, no rim)
     shadowColor: '#000',
     shadowOpacity: 0.06,
     shadowRadius: 12,

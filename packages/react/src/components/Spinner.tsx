@@ -8,8 +8,8 @@ import { cn } from '../utils/cn'
  */
 const spinnerVariants = cva(
   [
-    'inline-block rounded-full border-[color:var(--tk-text-tertiary)]',
-    'border-t-[color:var(--tk-primary)]',
+    'inline-block rounded-full border-[color:var(--tk-surface-container-highest)]',
+    'border-t-[color:var(--tk-text-primary)]',
     'animate-[tk-spin_0.8s_linear_infinite]',
   ],
   {
